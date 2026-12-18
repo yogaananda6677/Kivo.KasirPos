@@ -1,6 +1,6 @@
-# PesenHub Responsive App Shell Architecture
+# Kivo.KasirPos Responsive App Shell Architecture
 
-Dokumen ini mendokumentasikan spesifikasi arsitektur navigasi adaptif (*App Shell*) pada aplikasi kasir (POS) dan dapur (KDS) PesenHub ([Issue #24](https://github.com/yogaananda6677/pesanhub/issues/24)).
+Dokumen ini mendokumentasikan spesifikasi arsitektur navigasi adaptif (*App Shell*) pada aplikasi kasir (POS) dan dapur (KDS) Kivo.KasirPos ([Issue #24](https://github.com/yogaananda6677/pesanhub/issues/24)).
 
 ---
 
@@ -21,7 +21,7 @@ Perpindahan orientasi layar, pembukaan keyboard virtual, dan pergantian ukuran w
 
 ## 2. Destinasi Navigasi (`AppDestination`)
 
-Terdapat 5 destinasi utama yang didefinisikan dalam `pesenhub_app/lib/navigation/app_destination.dart`:
+Terdapat 5 destinasi utama yang didefinisikan dalam `KivoApp/lib/navigation/app_destination.dart`:
 
 | Destinasi | Label | Ikon Normal | Ikon Aktif | Judul Header |
 |---|---|---|---|---|
@@ -44,7 +44,7 @@ Menggunakan breakpoint `AppSpacing.tabletBreakpoint = 600.0 dp`:
 
 ### 3.2 Tablet Viewport (>= 600 dp)
 - **Navigation Rail**: Bilah navigasi permanen di sisi kiri (`minWidth: 80 dp`) berisi:
-  - Header branding logo martabak lipat PesenHub.
+  - Header branding logo martabak lipat Kivo.KasirPos.
   - Item destinasi vertikal dengan ikon dan label teks ringkas.
   - Footer indikator konektivitas awan / server.
 - **Divider**: Garis batas pemisah halus (`VerticalDivider: 1px`).

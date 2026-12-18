@@ -1,6 +1,6 @@
 # Hermes WhatsApp Order Confirmation & Finalization Architecture
 
-Dokumen ini mendokumentasikan implementasi dan aturan bisnis untuk konfirmasi pesanan pelanggan WhatsApp serta pembuatan order final ber-source `WHATSAPP` pada PesenHub.
+Dokumen ini mendokumentasikan implementasi dan aturan bisnis untuk konfirmasi pesanan pelanggan WhatsApp serta pembuatan order final ber-source `WHATSAPP` pada Kivo.KasirPos.
 
 ---
 

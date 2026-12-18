@@ -27,7 +27,7 @@ isi konfigurasi lokal backend berikut (jangan commit nilainya):
 INVITE_EMAIL_ENABLED=true
 GMAIL_SMTP_USERNAME=akun.pengirim@gmail.com
 GMAIL_SMTP_APP_PASSWORD=app_password_16_karakter
-INVITE_EMAIL_FROM_NAME=PesenHub
+INVITE_EMAIL_FROM_NAME=Kivo.KasirPos
 INVITE_LOGIN_URL=https://alamat-aplikasi-anda
 ```
 
@@ -39,7 +39,7 @@ mengirim ulang setelah konfigurasi diperbaiki.
 
 ## Migrasi
 
-Jalankan dari direktori `pesenhub_be`:
+Jalankan dari direktori `KivoServer`:
 
 ```bash
 ./run.sh migrate-up

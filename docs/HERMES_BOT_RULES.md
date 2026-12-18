@@ -1,7 +1,7 @@
 # Panduan & Aturan Resmi Operasional Bot WhatsApp (Hermes AI)
-## Martabak & Terang Bulan Jenggirat Kediri — PesenHub
+## Martabak & Terang Bulan Jenggirat Kediri — Kivo.KasirPos
 
-Dokumen ini merupakan aturan baku (*business rules & operational guidelines*) bagi Bot WhatsApp AI (Hermes) dalam melayani pelanggan di platform PesenHub. Semua pengembang, staf operasional, dan konfigurasi bot wajib mengacu pada panduan ini.
+Dokumen ini merupakan aturan baku (*business rules & operational guidelines*) bagi Bot WhatsApp AI (Hermes) dalam melayani pelanggan di platform Kivo.KasirPos. Semua pengembang, staf operasional, dan konfigurasi bot wajib mengacu pada panduan ini.
 
 ---
 
@@ -110,14 +110,14 @@ Dokumen ini merupakan aturan baku (*business rules & operational guidelines*) ba
 
 ### 4.3. Kebijakan Informasi Terpusat di WhatsApp (No Web Tracking Links)
 - Kedai **tidak menggunakan sistem pelacakan pesanan berbasis tautan web** (*web tracking*).
-- Bot **dilarang keras menyertakan tautan/link web tracking** (seperti `pesenhub.id/orders/track` atau `localhost`) di pesan WhatsApp maupun pada struk PDF.
+- Bot **dilarang keras menyertakan tautan/link web tracking** (seperti `kivo.id/orders/track` atau `localhost`) di pesan WhatsApp maupun pada struk PDF.
 - Seluruh informasi tahapan pesanan (sedang dimasak, perubahan status, hingga siap diambil di outlet) dikomunikasikan secara **terpusat langsung di dalam chat WhatsApp** agar pelanggan tidak perlu membuka peramban / browser eksternal.
 
 ---
 
 ## 5. Standar Notifikasi Status Dapur (KDS) & Waktu Kesiapan Pesanan
 
-Siklus status pesanan di PesenHub:
+Siklus status pesanan di Kivo.KasirPos:
 ```
 PENDING ──► ACCEPTED ──► PREPARING ──► READY_FOR_PICKUP ──► COMPLETED
 ```
@@ -185,7 +185,7 @@ Bot       : Mohon maaf banget ya kak, untuk Martel Mozarella malam ini keju moza
 ```
 (Koki menekan tombol "Tandai Siap" di tablet KDS -> Status menjadi READY_FOR_PICKUP)
 
-Bot WhatsApp : ✅ Pesanan Siap Diambil — PesenHub
+Bot WhatsApp : ✅ Pesanan Siap Diambil — Kivo.KasirPos
                Halo kak Doni, pesanan Anda ORD-2610-001 telah SELESAI dimasak dan siap diambil di outlet Martabak Jenggirat!
                Silakan tunjukkan nomor pesanan ini ke kasir saat pengambilan ya.
                Terima kasih! 🙏

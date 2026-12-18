@@ -1,6 +1,6 @@
 # Agent Project Memory
 
-## PesenHub — Outlet Order Management System
+## Kivo.KasirPos — Outlet Order Management System
 
 Dokumen ini adalah memori kerja proyek untuk manusia dan coding agent. Baca dokumen ini bersama `PRD.md` sebelum merencanakan atau mengubah kode. Perbarui setelah setiap sesi kerja yang menghasilkan perubahan material.
 
@@ -10,7 +10,7 @@ Dokumen ini adalah memori kerja proyek untuk manusia dan coding agent. Baca doku
 
 | Field          | Current value                                              |
 | -------------- | ---------------------------------------------------------- |
-| Product        | PesenHub                                                   |
+| Product        | Kivo.KasirPos                                                   |
 | Current phase  | Phase 1D — MVP Integration & Release                       |
 | Current status | IN_PROGRESS                                                |
 | MVP target     | 30 hari sejak kickoff                                      |
@@ -24,7 +24,7 @@ Dokumen ini adalah memori kerja proyek untuk manusia dan coding agent. Baca doku
 
 ## 2. Product Intent
 
-Membangun sistem antrean order tunggal bernama PesenHub untuk outlet martabak telur dan terang bulan. Aplikasi Flutter dipakai sebagai POS/KDS, backend Golang mengatur proses bisnis sekaligus menyajikan Web Customer sederhana, GOWA menghubungkan WhatsApp, Hermes membantu menerima dan mengklarifikasi order pelanggan, dan Midtrans menangani pembayaran digital. Pelanggan Web Customer dapat memesan tanpa akun dengan memasukkan nama dan nomor HP.
+Membangun sistem antrean order tunggal bernama Kivo.KasirPos untuk outlet martabak telur dan terang bulan. Aplikasi Flutter dipakai sebagai POS/KDS, backend Golang mengatur proses bisnis sekaligus menyajikan Web Customer sederhana, GOWA menghubungkan WhatsApp, Hermes membantu menerima dan mengklarifikasi order pelanggan, dan Midtrans menangani pembayaran digital. Pelanggan Web Customer dapat memesan tanpa akun dengan memasukkan nama dan nomor HP.
 
 ## 3. Invariants — Jangan Dilanggar
 
@@ -54,7 +54,7 @@ Membangun sistem antrean order tunggal bernama PesenHub untuk outlet martabak te
 | ADR-007 | WebSocket + REST untuk antrean                                                   | ACCEPTED          | Real-time update dengan jalur recovery                                                              |
 | ADR-008 | PostgreSQL 16 sebagai database backend                                           | ACCEPTED          | Diminta eksplisit untuk fondasi Backend Phase 0; memakai image Alpine dengan persistent volume      |
 | ADR-009 | Satu root `PRD.md` untuk Backend, Mobile, dan Web Customer                       | ACCEPTED          | Seluruh komponen memakai aturan bisnis dan roadmap yang sama                                        |
-| ADR-010 | Dua folder utama: `pesenhub_be/` dan `pesenhub_app/`                             | ACCEPTED          | Nama komponen konsisten; Web Customer sederhana ditempatkan di `pesenhub_be/web/`                   |
+| ADR-010 | Dua folder utama: `KivoServer/` dan `KivoApp/`                             | ACCEPTED          | Nama komponen konsisten; Web Customer sederhana ditempatkan di `KivoServer/web/`                   |
 | ADR-012 | Stack utama dijalankan dengan Docker Compose                                     | ACCEPTED          | API dibangun multi-stage, PostgreSQL 16 Alpine dan GOWA berjalan sebagai service dalam satu network |
 | ADR-013 | GOWA v9 menggantikan WAHA sebagai gateway WhatsApp aktif                         | ACCEPTED — #118   | Kontrak lebih ringan berbasis Go; domain source `WHATSAPP` dan exit strategy resmi tetap dipertahankan |
 | ADR-011 | Web Customer tanpa akun menggunakan nama dan nomor HP                            | ACCEPTED          | Mengurangi hambatan pelanggan saat membuat order                                                    |
@@ -95,16 +95,16 @@ Status yang diperbolehkan: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `DONE`.
 
 ### Phase 0 — Discovery dan Fondasi
 
-- [x] Tetapkan nama produk: PesenHub.
+- [x] Tetapkan nama produk: Kivo.KasirPos.
 - [x] Tetapkan satu PRD utama untuk seluruh komponen.
-- [x] Tetapkan dua folder utama: `pesenhub_be/` dan `pesenhub_app/`.
-- [x] Tempatkan Web Customer sederhana di area `pesenhub_be/web/` untuk MVP.
+- [x] Tetapkan dua folder utama: `KivoServer/` dan `KivoApp/`.
+- [x] Tempatkan Web Customer sederhana di area `KivoServer/web/` untuk MVP.
 - [x] Konfirmasi scope satu outlet dan jumlah perangkat (PD-001/PD-002, PR #79).
 - [x] Konfirmasi alur pickup/delivery dan aturan order sah (PD-003/PD-004, PR #79).
 - [x] Konfirmasi kanal Midtrans serta pembayaran tunai (PD-005, PR #79).
 - [x] Pilih SQLite sebagai engine local store; package divalidasi pada #32 (PD-006, PR #79).
 - [x] Pilih database backend.
-- [x] Buat struktur repository Backend (`pesenhub_be/`); aplikasi Flutter `pesenhub_app/` tetap tidak diubah.
+- [x] Buat struktur repository Backend (`KivoServer/`); aplikasi Flutter `KivoApp/` tetap tidak diubah.
 - [x] Buat environment development tanpa secret di repository.
 - [x] Buat kontrak API fondasi untuk health endpoint.
 - [x] Buat schema/migration database awal.
@@ -130,7 +130,7 @@ Status yang diperbolehkan: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `DONE`.
 
 ### Phase 1B — Cashier Mobile & Tablet
 
-- [x] #23: Bangun design system Flutter PesenHub (PR #95)
+- [x] #23: Bangun design system Flutter Kivo.KasirPos (PR #95)
 - [x] #24: Implementasi responsive app shell mobile dan tablet (PR #96)
 - [x] #25: Implementasi dashboard kasir dan operational summary (PR #97)
 - [x] #26: Implementasi unified order queue, source badge, dan alert visual (PR #98)
@@ -161,11 +161,11 @@ Status yang diperbolehkan: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 7. Work Completed
 
-### 1 September 2026 — PesenHub Naming and Customer Web Scope
+### 1 September 2026 — Kivo.KasirPos Naming and Customer Web Scope
 
-- Menetapkan nama produk menjadi PesenHub.
+- Menetapkan nama produk menjadi Kivo.KasirPos.
 - Menetapkan satu `PRD.md` utama untuk Backend, Mobile, dan Web Customer.
-- Menetapkan struktur dua folder utama: `pesenhub_be/` dan `pesenhub_app/`.
+- Menetapkan struktur dua folder utama: `KivoServer/` dan `KivoApp/`.
 - Menambahkan Web Customer sederhana ke scope MVP di dalam area backend.
 - Menentukan identitas minimum pelanggan Web Customer berupa nama dan nomor HP.
 - Menambahkan sumber order `CUSTOMER_WEB`, alur publik, endpoint awal, keamanan token status, dan kebutuhan rate limit.
@@ -201,7 +201,7 @@ Status yang diperbolehkan: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `DONE`.
 ## 9. Next Recommended Work
 
 1. Selesaikan #76 dan buat Phase Closing PR untuk #2 setelah seluruh exit criteria terbukti.
-2. Pertahankan struktur root dengan folder `pesenhub_be/` dan `pesenhub_app/`.
+2. Pertahankan struktur root dengan folder `KivoServer/` dan `KivoApp/`.
 3. Mulai Phase 1A melalui child Issue #13 setelah Phase 0 ditutup.
 4. Stabilkan contract/domain 1A sebelum pekerjaan Mobile 1B atau integrasi 1C yang bergantung padanya.
 5. Jalankan Phase 1D hanya setelah 1A–1C memenuhi exit criteria masing-masing.
@@ -275,19 +275,19 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- `pesenhub_be/web/assets/menu-martabak-telur.jpg`: Poster menu Martabak Telur resolusi tinggi disalin dari upload pengguna.
-- `pesenhub_be/web/assets/menu-terang-bulan.png`: Poster menu Terang Bulan resolusi tinggi disalin dari upload pengguna.
-- `pesenhub_be/web/order/index.html`: Memindahkan sistem pemesanan online pelanggan (`view-order` dan `view-tracking`) ke `/order/` dengan penyesuaian path aset ke `../app.js`, `../style.css`, dan tautan navigasi kembali ke profil beranda.
-- `pesenhub_be/web/landing.css`: Lembar gaya landing page modern (palet warna hangat khas makanan, header sticky blur, bento grid kartu keunggulan, kartu harga menu interaktif, badges mitra delivery, lightbox flyer, dan floating WhatsApp button).
-- `pesenhub_be/web/landing.js`: Skrip interaktif landing page untuk filter kategori menu, modal lightbox zoom poster menu asli, menu hamburger mobile, dan efek scroll.
-- `pesenhub_be/web/index.html`: Dirombak menjadi Web Profil Landing Page resmi untuk Martabak Jenggirat Kediri lengkap dengan informasi halal, alamat outlet di Timur Gg. Ketoprak Katang Kediri, jam operasional 16.00-23.00, hotline WhatsApp 0822-4350-9775, rincian harga menu martabak telur dan terang bulan, base cake, dan topping.
+- `KivoServer/web/assets/menu-martabak-telur.jpg`: Poster menu Martabak Telur resolusi tinggi disalin dari upload pengguna.
+- `KivoServer/web/assets/menu-terang-bulan.png`: Poster menu Terang Bulan resolusi tinggi disalin dari upload pengguna.
+- `KivoServer/web/order/index.html`: Memindahkan sistem pemesanan online pelanggan (`view-order` dan `view-tracking`) ke `/order/` dengan penyesuaian path aset ke `../app.js`, `../style.css`, dan tautan navigasi kembali ke profil beranda.
+- `KivoServer/web/landing.css`: Lembar gaya landing page modern (palet warna hangat khas makanan, header sticky blur, bento grid kartu keunggulan, kartu harga menu interaktif, badges mitra delivery, lightbox flyer, dan floating WhatsApp button).
+- `KivoServer/web/landing.js`: Skrip interaktif landing page untuk filter kategori menu, modal lightbox zoom poster menu asli, menu hamburger mobile, dan efek scroll.
+- `KivoServer/web/index.html`: Dirombak menjadi Web Profil Landing Page resmi untuk Martabak Jenggirat Kediri lengkap dengan informasi halal, alamat outlet di Timur Gg. Ketoprak Katang Kediri, jam operasional 16.00-23.00, hotline WhatsApp 0822-4350-9775, rincian harga menu martabak telur dan terang bulan, base cake, dan topping.
 
 **Validation**
 
 - `go test -v ./internal/order/...`: PASS
 - `go test ./...`: PASS (100% lulus)
 - `go build ./cmd/api`: PASS
-- Docker build image & restart: Kontainer `pesenhub-api:dev` berjalan dan melayani `/` (landing page), `/order/` (web ordering), serta aset poster gambar.
+- Docker build image & restart: Kontainer `kivo-api:dev` berjalan dan melayani `/` (landing page), `/order/` (web ordering), serta aset poster gambar.
 
 ### 28 September 2026 — Superadmin UI Polish, Dark/Light Mode & WhatsApp Gateway Status Monitoring
 
@@ -299,15 +299,15 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- `pesenhub_be/internal/superadmin/model.go`: Menambahkan struct `WhatsAppAccountStatus` untuk menyajikan informasi status koneksi, masking nomor HP, device ID, dan pesan status gateway.
-- `pesenhub_be/internal/superadmin/store.go`: Menambahkan metode `GetUser(ctx, userID)` pada store superadmin.
-- `pesenhub_be/internal/superadmin/service.go`: Menambahkan interface `WhatsAppGatewayInspector`, mengimplementasikan `GetUserWhatsAppStatus` dan `ListWhatsAppAccountStatuses`.
-- `pesenhub_be/internal/superadmin/handler.go`: Menambahkan HTTP endpoint `GET /api/v1/superadmin/users/{id}/whatsapp` dan `GET /api/v1/superadmin/whatsapp/status`.
-- `pesenhub_be/internal/superadmin/handler_test.go`: Menambahkan mock inspector dan pengujian unit `TestUserWhatsAppStatusEndpoint` serta `TestWhatsAppOverviewEndpoint`.
-- `pesenhub_be/cmd/api/main.go`: Menghubungkan client GOWA sebagai `WhatsAppGatewayInspector` ke service superadmin dan mendaftarkan kedua endpoint WhatsApp di multiplexer.
-- `pesenhub_be/web/superadmin/style.css`: Mendefinisikan token CSS variables untuk tema gelap & terang, kartu modern, tombol toggle tema, badge status WhatsApp terhubung/belum/down, dan dialog status.
-- `pesenhub_be/web/superadmin/index.html`: Menambahkan skrip anti-FOUC di `<head>`, tombol toggle tema di header, kolom WA Gateway pada tabel pengguna, dan modal dialog `#dialog-wa-info`.
-- `pesenhub_be/web/superadmin/app.js`: Mengimplementasikan alur toggle tema light/dark, pengambilan status WA secara paralel saat memuat daftar pengguna, indikator badge baris, dan dialog inspeksi WA detail dengan tombol cek ulang.
+- `KivoServer/internal/superadmin/model.go`: Menambahkan struct `WhatsAppAccountStatus` untuk menyajikan informasi status koneksi, masking nomor HP, device ID, dan pesan status gateway.
+- `KivoServer/internal/superadmin/store.go`: Menambahkan metode `GetUser(ctx, userID)` pada store superadmin.
+- `KivoServer/internal/superadmin/service.go`: Menambahkan interface `WhatsAppGatewayInspector`, mengimplementasikan `GetUserWhatsAppStatus` dan `ListWhatsAppAccountStatuses`.
+- `KivoServer/internal/superadmin/handler.go`: Menambahkan HTTP endpoint `GET /api/v1/superadmin/users/{id}/whatsapp` dan `GET /api/v1/superadmin/whatsapp/status`.
+- `KivoServer/internal/superadmin/handler_test.go`: Menambahkan mock inspector dan pengujian unit `TestUserWhatsAppStatusEndpoint` serta `TestWhatsAppOverviewEndpoint`.
+- `KivoServer/cmd/api/main.go`: Menghubungkan client GOWA sebagai `WhatsAppGatewayInspector` ke service superadmin dan mendaftarkan kedua endpoint WhatsApp di multiplexer.
+- `KivoServer/web/superadmin/style.css`: Mendefinisikan token CSS variables untuk tema gelap & terang, kartu modern, tombol toggle tema, badge status WhatsApp terhubung/belum/down, dan dialog status.
+- `KivoServer/web/superadmin/index.html`: Menambahkan skrip anti-FOUC di `<head>`, tombol toggle tema di header, kolom WA Gateway pada tabel pengguna, dan modal dialog `#dialog-wa-info`.
+- `KivoServer/web/superadmin/app.js`: Mengimplementasikan alur toggle tema light/dark, pengambilan status WA secara paralel saat memuat daftar pengguna, indikator badge baris, dan dialog inspeksi WA detail dengan tombol cek ulang.
 - `docs/SUPERADMIN_PORTAL.md` & `docs/api/openapi.yaml`: Mendokumentasikan spesifikasi OpenAPI dan runbook operasional untuk fitur baru.
 
 **Validation**
@@ -324,14 +324,14 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- `pesenhub_be/internal/config/config.go` & `config_test.go`: Menambahkan konfigurasi `SuperadminUsername` dan `SuperadminPassword` dengan fallback default `superadmin` / `superadmin`.
-- `pesenhub_be/.env.example`: Menambahkan variabel lingkungan `SUPERADMIN_USERNAME` dan `SUPERADMIN_PASSWORD`.
-- `pesenhub_be/internal/appauth/store.go`: Menambahkan metode `EnsureSuperadmin` untuk auto-provision akun Superadmin di `app_users` jika belum ada.
-- `pesenhub_be/internal/superadmin/handler.go`: Menambahkan endpoint `POST /api/v1/superadmin/login` dengan rate limiting (5 req/min per IP), constant-time credential comparison, penerbitan sesi opaque bertanda tangan, dan penyimpanan sesi di `app_sessions`.
-- `pesenhub_be/internal/superadmin/handler_test.go`: Unit test login sukses, penolakan password/username salah, rate limit 429, dan invalid request.
-- `pesenhub_be/cmd/api/main.go`: Menghubungkan `superadminHandler.SetAuth` dan mendaftarkan rute `POST /api/v1/superadmin/login`.
-- `pesenhub_be/web/superadmin/index.html`: Memperbarui form autentikasi menjadi input username dan password yang rapi.
-- `pesenhub_be/web/superadmin/app.js`: Memperbarui alur login untuk melakukan POST ke `/api/v1/superadmin/login`, menyimpan sesi token di `sessionStorage`, dan menangani pesan error/expired dengan ramah.
+- `KivoServer/internal/config/config.go` & `config_test.go`: Menambahkan konfigurasi `SuperadminUsername` dan `SuperadminPassword` dengan fallback default `superadmin` / `superadmin`.
+- `KivoServer/.env.example`: Menambahkan variabel lingkungan `SUPERADMIN_USERNAME` dan `SUPERADMIN_PASSWORD`.
+- `KivoServer/internal/appauth/store.go`: Menambahkan metode `EnsureSuperadmin` untuk auto-provision akun Superadmin di `app_users` jika belum ada.
+- `KivoServer/internal/superadmin/handler.go`: Menambahkan endpoint `POST /api/v1/superadmin/login` dengan rate limiting (5 req/min per IP), constant-time credential comparison, penerbitan sesi opaque bertanda tangan, dan penyimpanan sesi di `app_sessions`.
+- `KivoServer/internal/superadmin/handler_test.go`: Unit test login sukses, penolakan password/username salah, rate limit 429, dan invalid request.
+- `KivoServer/cmd/api/main.go`: Menghubungkan `superadminHandler.SetAuth` dan mendaftarkan rute `POST /api/v1/superadmin/login`.
+- `KivoServer/web/superadmin/index.html`: Memperbarui form autentikasi menjadi input username dan password yang rapi.
+- `KivoServer/web/superadmin/app.js`: Memperbarui alur login untuk melakukan POST ke `/api/v1/superadmin/login`, menyimpan sesi token di `sessionStorage`, dan menangani pesan error/expired dengan ramah.
 - `docs/SUPERADMIN_PORTAL.md` & `docs/api/openapi.yaml`: Mendokumentasikan kredensial tetap, runbook baru tanpa penyalinan token CLI, dan spesifikasi API OpenAPI untuk `/superadmin/login`.
 
 **Validation**
@@ -357,8 +357,8 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
   - `service.go`: Orkestrator health check (API, PostgreSQL, GOWA WhatsApp, Outbox Worker, Realtime WebSocket, Mobile Sync) dan user management.
   - `handler.go` & `handler_test.go`: HTTP control plane endpoints (`/api/v1/superadmin/*`) dengan role guard ketat (HTTP 403 untuk selain SUPERADMIN).
   - `store_integration_test.go`: Pengujian integrasi PostgreSQL nyata untuk seluruh alur undangan, approval, suspend, audit, dan telemetri.
-- Menghubungkan handler Superadmin dan rute static web di `pesenhub_be/cmd/api/main.go`.
-- Membangun antarmuka web portal di `pesenhub_be/web/superadmin/`:
+- Menghubungkan handler Superadmin dan rute static web di `KivoServer/cmd/api/main.go`.
+- Membangun antarmuka web portal di `KivoServer/web/superadmin/`:
   - `index.html`: Layout semantik dengan view autentikasi token/Google, tab Ringkasan Sistem (health cards + grafik metrik), tab Pengguna & Approval (tabel filter status, search, undangan owner), tab Audit Aktivitas, dan modal konfirmasi HTML5 native `<dialog>`.
   - `style.css`: Tema modern profesional, kontras tinggi WCAG AA/AAA, responsif untuk desktop/tablet/mobile, serta aman zoom browser hingga 200%.
   - `app.js`: Vanilla JS reaktif dengan polling auto-refresh 30s, toggle manual refresh, penanganan data usang (stale data badge), filter status pengguna, dialog aksi dengan trap fokus, dan toast notifikasi.
@@ -411,12 +411,12 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 **Changed**
 
 - Membuat migrasi database `000015_create_waha_outbox_retry_logging.up.sql` dan `.down.sql` untuk memperluas tabel `order_notifications` dengan kolom `next_retry_at`, `max_attempts` (default 5), `error_category`, status constraint (`PENDING`, `PROCESSING`, `SENT`, `FAILED`, `SUPPRESSED`, `DEAD_LETTER`), serta indeks `idx_order_notifications_outbox`.
-- Mengimplementasikan `OutboxWorker` pada `pesenhub_be/internal/notification/worker.go` dengan polling loop, channel non-blocking `Notify()`, klaim batch transaksi pendek berbasis `FOR UPDATE SKIP LOCKED` (zero DB connection pool exhaustion), recovery job saat startup dan berkala (`RecoverStaleProcessing`), re-evaluasi guard opt-out dan conversation pause/handoff sebelum dispatch, serta penutupan outbox saat success ACK.
+- Mengimplementasikan `OutboxWorker` pada `KivoServer/internal/notification/worker.go` dengan polling loop, channel non-blocking `Notify()`, klaim batch transaksi pendek berbasis `FOR UPDATE SKIP LOCKED` (zero DB connection pool exhaustion), recovery job saat startup dan berkala (`RecoverStaleProcessing`), re-evaluasi guard opt-out dan conversation pause/handoff sebelum dispatch, serta penutupan outbox saat success ACK.
 - Menambahkan fungsi pembantu `CalculateBackoff` (rumus exponential backoff $1\text{s} \times 2^{\text{attempt}-1}$, capped 60s), `ClassifyError` (klasifikasi aman `PERMANENT_VALIDATION`, `PERMANENT_AUTH`, `TRANSIENT_TIMEOUT`, `SESSION_NOT_READY`, `TRANSIENT_PROVIDER`, `TRANSIENT_NETWORK`, `MAX_ATTEMPTS_EXCEEDED`, `UNKNOWN`), dan `SanitizeError` (masking nomor telepon `+6281****7890` dan scrubbing token/api-key).
 - Memperluas interface `Store` dan implementasi `PGStore` serta `MemoryStore` dengan method `ScheduleRetry`, `MarkDeadLetter`, `ClaimBatchForProcessing`, dan `RecoverStaleProcessing`.
-- Mengintegrasikan `OutboxWorker` dengan `notification.Service` dan memulai worker background goroutine pada `pesenhub_be/cmd/api/main.go`.
-- Menambahkan test suite komprehensif di `pesenhub_be/internal/notification/worker_test.go` dan integration test di `store_integration_test.go`.
-- Memperbarui `pesenhub_be/scripts/test-migrations.sh` untuk menguji migrasi 000015 up/down/up.
+- Mengintegrasikan `OutboxWorker` dengan `notification.Service` dan memulai worker background goroutine pada `KivoServer/cmd/api/main.go`.
+- Menambahkan test suite komprehensif di `KivoServer/internal/notification/worker_test.go` dan integration test di `store_integration_test.go`.
+- Memperbarui `KivoServer/scripts/test-migrations.sh` untuk menguji migrasi 000015 up/down/up.
 - Membuat dokumentasi arsitektur di `docs/WHATSAPP_OUTBOX_RETRY.md`.
 
 **Validation**
@@ -440,16 +440,16 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 **Changed**
 
 - Membuat migrasi PostgreSQL `000014_create_order_notifications.up.sql` dan `.down.sql` untuk tabel `customer_opt_outs` dan `order_notifications` dengan constraint unik `idempotency_key`, status (`PENDING`, `SENT`, `FAILED`, `SUPPRESSED`), suppress reason, provider message ID, attempts, dan timestamp UTC.
-- Menambahkan method `SendMessage(ctx, toPhone, text)` pada `*waha.Client` di `pesenhub_be/internal/waha/client.go` dengan normalisasi JID (`chatId`), HTTP client call ke `/api/sendText`, taksonomi error aman (`ErrValidation`, `ErrAuthentication`, `ErrSessionAbsent`, `ErrProvider`, `ErrTimeout`), serta masked PII logging.
-- Membuat package baru `pesenhub_be/internal/notification/` berisi:
+- Menambahkan method `SendMessage(ctx, toPhone, text)` pada `*waha.Client` di `KivoServer/internal/waha/client.go` dengan normalisasi JID (`chatId`), HTTP client call ke `/api/sendText`, taksonomi error aman (`ErrValidation`, `ErrAuthentication`, `ErrSessionAbsent`, `ErrProvider`, `ErrTimeout`), serta masked PII logging.
+- Membuat package baru `KivoServer/internal/notification/` berisi:
   - `model.go`: Domain models, types (`CONFIRMATION`, `ACCEPTED`, `COMPLETED`), status, dan suppress reasons.
   - `template.go` & `template_test.go`: Template deterministik approved v1 untuk konfirmasi pesanan (rincian item, modifier, total nominal, link tracking publik), pesanan diterima dapur, dan pesanan selesai siap diambil.
   - `store.go` & `store_integration_test.go`: Repository `PGStore` dan `MemoryStore` dengan penanganan konflik idempoten, pengecekan opt-out `customer_opt_outs`, dan pengecekan status pause/handoff `agent_conversations`.
   - `service.go` & `service_test.go`: Orkestrator dispatch dengan verifikasi idempoten 2-tahap, opt-out guard, conversation pause/handoff guard, template rendering, dan pemanggilan transport WAHA non-fatal.
-- Menambahkan `NotificationDispatcher` pada `pesenhub_be/internal/order/notification_dispatcher.go` dan menghubungkannya ke `order.Service.Transition` dan `CreateWhatsApp` di `internal/order/service.go`.
+- Menambahkan `NotificationDispatcher` pada `KivoServer/internal/order/notification_dispatcher.go` dan menghubungkannya ke `order.Service.Transition` dan `CreateWhatsApp` di `internal/order/service.go`.
 - Menambahkan field `PublicTrackingToken` pada `OrderDetail` di `internal/order/model.go` dan mengisi nilainya pada `Store.GetByID` di `internal/order/store.go`.
-- Menghubungkan seluruh komponen notifikasi pada `pesenhub_be/cmd/api/main.go`.
-- Memperbarui `pesenhub_be/scripts/test-migrations.sh` dan `test-orders.sh` untuk menguji migrasi 000014 up/down/up dan notification integration tests di Docker PostgreSQL.
+- Menghubungkan seluruh komponen notifikasi pada `KivoServer/cmd/api/main.go`.
+- Memperbarui `KivoServer/scripts/test-migrations.sh` dan `test-orders.sh` untuk menguji migrasi 000014 up/down/up dan notification integration tests di Docker PostgreSQL.
 - Menambahkan dokumentasi arsitektur di `docs/WAHA_ORDER_NOTIFICATIONS.md`.
 
 **Validation**
@@ -474,9 +474,9 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 **Changed**
 
 - Membuat migrasi PostgreSQL `000013_create_agent_order_confirmation.up.sql` dan `.down.sql` untuk menambahkan status `COMPLETED`, `confirmation_token`, `draft_version`, dan `last_order_id` pada `agent_conversations`.
-- Mengimplementasikan `CreateWhatsApp` pada `pesenhub_be/internal/order/store.go` dan `service.go` dengan advisory transaction lock, validasi harga katalog (`FOR SHARE`), upsert customer, pembuatan order `WHATSAPP` status `PENDING`, audit log, dan outbox event.
-- Mengimplementasikan `DetectConfirmationIntent`, `ValidateDraftFreshness`, dan `FormatOrderSuccessMessage` di `pesenhub_be/internal/hermes/confirmation.go`.
-- Mengintegrasikan alur konfirmasi pada `hermes.Service.ProcessTurn` di `pesenhub_be/internal/hermes/service.go`.
+- Mengimplementasikan `CreateWhatsApp` pada `KivoServer/internal/order/store.go` dan `service.go` dengan advisory transaction lock, validasi harga katalog (`FOR SHARE`), upsert customer, pembuatan order `WHATSAPP` status `PENDING`, audit log, dan outbox event.
+- Mengimplementasikan `DetectConfirmationIntent`, `ValidateDraftFreshness`, dan `FormatOrderSuccessMessage` di `KivoServer/internal/hermes/confirmation.go`.
+- Mengintegrasikan alur konfirmasi pada `hermes.Service.ProcessTurn` di `KivoServer/internal/hermes/service.go`.
 - Menambahkan dokumentasi di `docs/HERMES_ORDER_CONFIRMATION.md`.
 
 **Validation**
@@ -496,20 +496,20 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 **Changed**
 
 - Membuat migrasi PostgreSQL `000011_create_agent_conversations.up.sql` dan `.down.sql` dengan constraint unik `(session, customer_phone)` untuk mencatat `status`, `current_draft`, `pending_ambiguity`, `clarification_attempts`, `last_question`, dan correlation ID.
-- Memperluas model domain di `pesenhub_be/internal/hermes/models.go` dengan konstanta status percakapan (`COLLECTING`, `AWAITING_CLARIFICATION`, `READY_FOR_CONFIRMATION`, `HANDOFF`), batas percobaan `MaxClarificationAttempts = 3`, `ConversationState`, `ClarificationPlan`, `TurnRequest`, dan `TurnResponse`.
-- Mengimplementasikan `ClarificationEngine` di `pesenhub_be/internal/hermes/clarification.go` dan `clarification_test.go`: hierarki prioritas ambiguitas (menu_unavailable -> menu_not_found -> missing_required_modifier -> invalid_quantity -> unrecognized_modifier -> empty_order_items -> fulfillment -> payment), ekstraksi opsi varian dari grup katalog, dan pengalihan ke staf manusia jika mencapai batas retry atau terdeteksi prompt injection.
-- Mengimplementasikan `DraftMerger` di `pesenhub_be/internal/hermes/merger.go` dan `merger_test.go`: matching cerdas dengan skor negasi `matchOptionScore` agar tidak tertukar antara "pedas" dan "tidak pedas", update parsial field yang ditanyakan tanpa menghapus item/catatan/kuantitas lain yang sudah valid, kalkulasi ulang total menggunakan harga resmi katalog backend, dan revalidasi real-time ketersediaan menu/modifier terhadap katalog backend (`RevalidateAgainstCatalog`).
-- Mengimplementasikan repository persistence `PGConversationStore` dan in-memory `MemoryConversationStore` di `pesenhub_be/internal/hermes/conversation_store.go` lengkap dengan integrasi PostgreSQL di `store_integration_test.go`.
-- Mengintegrasikan alur percakapan multi-turn `Service.ProcessTurn` dan ringkasan order `formatOrderSummary` di `pesenhub_be/internal/hermes/service.go` dan `service_clarification_test.go`.
-- Memperbarui `pesenhub_be/scripts/test-migrations.sh` untuk menguji migrasi 000011 up/down/up dalam Docker PostgreSQL.
+- Memperluas model domain di `KivoServer/internal/hermes/models.go` dengan konstanta status percakapan (`COLLECTING`, `AWAITING_CLARIFICATION`, `READY_FOR_CONFIRMATION`, `HANDOFF`), batas percobaan `MaxClarificationAttempts = 3`, `ConversationState`, `ClarificationPlan`, `TurnRequest`, dan `TurnResponse`.
+- Mengimplementasikan `ClarificationEngine` di `KivoServer/internal/hermes/clarification.go` dan `clarification_test.go`: hierarki prioritas ambiguitas (menu_unavailable -> menu_not_found -> missing_required_modifier -> invalid_quantity -> unrecognized_modifier -> empty_order_items -> fulfillment -> payment), ekstraksi opsi varian dari grup katalog, dan pengalihan ke staf manusia jika mencapai batas retry atau terdeteksi prompt injection.
+- Mengimplementasikan `DraftMerger` di `KivoServer/internal/hermes/merger.go` dan `merger_test.go`: matching cerdas dengan skor negasi `matchOptionScore` agar tidak tertukar antara "pedas" dan "tidak pedas", update parsial field yang ditanyakan tanpa menghapus item/catatan/kuantitas lain yang sudah valid, kalkulasi ulang total menggunakan harga resmi katalog backend, dan revalidasi real-time ketersediaan menu/modifier terhadap katalog backend (`RevalidateAgainstCatalog`).
+- Mengimplementasikan repository persistence `PGConversationStore` dan in-memory `MemoryConversationStore` di `KivoServer/internal/hermes/conversation_store.go` lengkap dengan integrasi PostgreSQL di `store_integration_test.go`.
+- Mengintegrasikan alur percakapan multi-turn `Service.ProcessTurn` dan ringkasan order `formatOrderSummary` di `KivoServer/internal/hermes/service.go` dan `service_clarification_test.go`.
+- Memperbarui `KivoServer/scripts/test-migrations.sh` untuk menguji migrasi 000011 up/down/up dalam Docker PostgreSQL.
 - Menambahkan dokumentasi arsitektur di `docs/HERMES_GUIDED_CLARIFICATION.md`.
 
 **Validation**
 
 - `go test -v -race ./internal/hermes/...`: PASS (22 unit test cases lulus, race condition detector bersih).
-- `cd pesenhub_be && ./run.sh check`: PASS (formatting, vet, all module packages pass).
-- `cd pesenhub_be && ./scripts/test-migrations.sh`: PASS (migrasi 000011 up/down/up lulus dalam Docker PostgreSQL).
-- `cd pesenhub_be && ./scripts/test-orders.sh`: PASS (seluruh integration tests PostgreSQL pass).
+- `cd KivoServer && ./run.sh check`: PASS (formatting, vet, all module packages pass).
+- `cd KivoServer && ./scripts/test-migrations.sh`: PASS (migrasi 000011 up/down/up lulus dalam Docker PostgreSQL).
+- `cd KivoServer && ./scripts/test-orders.sh`: PASS (seluruh integration tests PostgreSQL pass).
 
 **Next**
 
@@ -524,23 +524,23 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 **Changed**
 
 - Menambahkan migrasi PostgreSQL `000010_create_agent_runs.up.sql` dan `down.sql` untuk mencatat riwayat run agent Hermes, status, confidence score, ambiguity reasons, draft JSON, tool calls audit, latency, dan correlation ID.
-- Mengimplementasikan domain models di `pesenhub_be/internal/hermes/models.go` (`ExtractionRequest`, `RawExtractedOrder`, `RawExtractedItem`, `ExtractedItem`, `DraftCandidate`, `ToolCallAudit`, `AgentRun`).
-- Mengimplementasikan UUID generator dan privacy phone masking di `pesenhub_be/internal/hermes/id.go`.
-- Mengimplementasikan prompt template v1.0.0, pembungkusan boundary `<untrusted_customer_message>`, dan pendeteksian prompt injection/jailbreak di `pesenhub_be/internal/hermes/prompt.go` dan `prompt_test.go`.
-- Mengimplementasikan resolusi katalog menu (`CatalogResolver`) di `pesenhub_be/internal/hermes/resolver.go` dan `resolver_test.go`: mencocokkan menu/SKU terhadap katalog aktif backend, menghitung harga resmi backend (zero AI hallucination), memeriksa modifier groups (`min_select`, `max_select`), dan menandai ambiguitas jika menu tidak ditemukan, habis, atau modifier wajib belum dipilih.
-- Mengimplementasikan evaluator confidence dan policy ambiguitas di `pesenhub_be/internal/hermes/confidence.go` dan `confidence_test.go` (threshold 0.75, deteksi kata ketidakpastian).
-- Mengimplementasikan adapter LLM (`LLMClient`, `MockLLMClient`, `HTTPLLMClient`) di `pesenhub_be/internal/hermes/client.go`.
-- Mengimplementasikan persistence audit trail PostgreSQL `Store` dan in-memory `MemoryStore` di `pesenhub_be/internal/hermes/store.go` serta integration test di `store_integration_test.go`.
-- Mengimplementasikan orkestrasi pipeline di `pesenhub_be/internal/hermes/service.go` dan `service_test.go`.
-- Memperbarui `pesenhub_be/scripts/test-migrations.sh` dan `test-orders.sh` untuk menguji migrasi 000010 up/down/up dan hermes integration test di PostgreSQL container.
+- Mengimplementasikan domain models di `KivoServer/internal/hermes/models.go` (`ExtractionRequest`, `RawExtractedOrder`, `RawExtractedItem`, `ExtractedItem`, `DraftCandidate`, `ToolCallAudit`, `AgentRun`).
+- Mengimplementasikan UUID generator dan privacy phone masking di `KivoServer/internal/hermes/id.go`.
+- Mengimplementasikan prompt template v1.0.0, pembungkusan boundary `<untrusted_customer_message>`, dan pendeteksian prompt injection/jailbreak di `KivoServer/internal/hermes/prompt.go` dan `prompt_test.go`.
+- Mengimplementasikan resolusi katalog menu (`CatalogResolver`) di `KivoServer/internal/hermes/resolver.go` dan `resolver_test.go`: mencocokkan menu/SKU terhadap katalog aktif backend, menghitung harga resmi backend (zero AI hallucination), memeriksa modifier groups (`min_select`, `max_select`), dan menandai ambiguitas jika menu tidak ditemukan, habis, atau modifier wajib belum dipilih.
+- Mengimplementasikan evaluator confidence dan policy ambiguitas di `KivoServer/internal/hermes/confidence.go` dan `confidence_test.go` (threshold 0.75, deteksi kata ketidakpastian).
+- Mengimplementasikan adapter LLM (`LLMClient`, `MockLLMClient`, `HTTPLLMClient`) di `KivoServer/internal/hermes/client.go`.
+- Mengimplementasikan persistence audit trail PostgreSQL `Store` dan in-memory `MemoryStore` di `KivoServer/internal/hermes/store.go` serta integration test di `store_integration_test.go`.
+- Mengimplementasikan orkestrasi pipeline di `KivoServer/internal/hermes/service.go` dan `service_test.go`.
+- Memperbarui `KivoServer/scripts/test-migrations.sh` dan `test-orders.sh` untuk menguji migrasi 000010 up/down/up dan hermes integration test di PostgreSQL container.
 - Menambahkan dokumentasi di `docs/HERMES_STRUCTURED_EXTRACTION.md`.
 
 **Validation**
 
 - `go test -v -race ./internal/hermes/...`: PASS (seluruh unit test hermes lulus).
-- `cd pesenhub_be && ./run.sh check`: PASS (seluruh checks dan test suites lulus).
-- `cd pesenhub_be && ./scripts/test-migrations.sh`: PASS (migrasi 000010 up/down/up lulus dalam Docker PostgreSQL).
-- `cd pesenhub_be && ./scripts/test-orders.sh`: PASS (order, waha, dan hermes integration test lulus dalam Docker PostgreSQL).
+- `cd KivoServer && ./run.sh check`: PASS (seluruh checks dan test suites lulus).
+- `cd KivoServer && ./scripts/test-migrations.sh`: PASS (migrasi 000010 up/down/up lulus dalam Docker PostgreSQL).
+- `cd KivoServer && ./scripts/test-orders.sh`: PASS (order, waha, dan hermes integration test lulus dalam Docker PostgreSQL).
 
 **Next**
 
@@ -555,20 +555,20 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 **Changed**
 
 - Membuat migration database `000009_create_waha_inbound_messages.up.sql` dan `.down.sql` untuk tabel `waha_inbound_messages` lengkap dengan index unik `provider_message_id`, composite index `(status, received_at)`, dan conditional index `phone_e164`.
-- Mengimplementasikan fungsi normalisasi nomor `NormalizeSenderPhone` dan helper masking PII `MaskPhone` pada `pesenhub_be/internal/waha/phone.go` lengkap dengan unit tests di `phone_test.go`.
-- Mengimplementasikan model domain pesan masuk dan parser payload WAHA di `pesenhub_be/internal/waha/inbound.go` dengan sanitasi payload rahasia `SanitizePayload` dan generator ID aman `newID()` di `id.go`.
-- Mengimplementasikan repository persistence PostgreSQL `InboundStore` di `pesenhub_be/internal/waha/store.go` dengan `StoreInbound`, `GetByProviderMessageID`, dan `GetByID`, serta integration tests di `store_integration_test.go`.
-- Memperbarui `WebhookHandler` di `pesenhub_be/internal/waha/webhook.go` untuk mendukung parsing pesan masuk, pengabaian `fromMe: true`, penyimpanan idempoten, deduplikasi dengan header `X-PesenHub-Deduplicated: true`, karantina pesan non-user, dan error handling HTTP 500 retryable saat internal store gagal.
-- Menghubungkan `waha.NewStore(pool)` ke `wahaWebhook` di `pesenhub_be/cmd/api/main.go`.
-- Memperbarui `pesenhub_be/scripts/test-migrations.sh` dan `test-orders.sh` untuk menguji migrasi 000009 up/down/up dan integration test store WAHA di PostgreSQL container.
+- Mengimplementasikan fungsi normalisasi nomor `NormalizeSenderPhone` dan helper masking PII `MaskPhone` pada `KivoServer/internal/waha/phone.go` lengkap dengan unit tests di `phone_test.go`.
+- Mengimplementasikan model domain pesan masuk dan parser payload WAHA di `KivoServer/internal/waha/inbound.go` dengan sanitasi payload rahasia `SanitizePayload` dan generator ID aman `newID()` di `id.go`.
+- Mengimplementasikan repository persistence PostgreSQL `InboundStore` di `KivoServer/internal/waha/store.go` dengan `StoreInbound`, `GetByProviderMessageID`, dan `GetByID`, serta integration tests di `store_integration_test.go`.
+- Memperbarui `WebhookHandler` di `KivoServer/internal/waha/webhook.go` untuk mendukung parsing pesan masuk, pengabaian `fromMe: true`, penyimpanan idempoten, deduplikasi dengan header `X-Kivo.KasirPos-Deduplicated: true`, karantina pesan non-user, dan error handling HTTP 500 retryable saat internal store gagal.
+- Menghubungkan `waha.NewStore(pool)` ke `wahaWebhook` di `KivoServer/cmd/api/main.go`.
+- Memperbarui `KivoServer/scripts/test-migrations.sh` dan `test-orders.sh` untuk menguji migrasi 000009 up/down/up dan integration test store WAHA di PostgreSQL container.
 - Menambahkan dokumentasi arsitektur di `docs/WAHA_INBOUND_MESSAGES.md` dan memperbarui spesifikasi OpenAPI di `docs/api/openapi.yaml`.
 
 **Validation**
 
 - `go test -v -race ./internal/waha/...`: PASS (seluruh unit test dan race detector lulus).
-- `cd pesenhub_be && ./run.sh check`: PASS (format, vet, static check, compose config, unit test lulus).
-- `cd pesenhub_be && ./scripts/test-migrations.sh`: PASS (migrasi 000009 up/down/up lulus dalam Docker PostgreSQL).
-- `cd pesenhub_be && ./scripts/test-orders.sh`: PASS (integration test order & waha inbound store lulus dalam Docker PostgreSQL).
+- `cd KivoServer && ./run.sh check`: PASS (format, vet, static check, compose config, unit test lulus).
+- `cd KivoServer && ./scripts/test-migrations.sh`: PASS (migrasi 000009 up/down/up lulus dalam Docker PostgreSQL).
+- `cd KivoServer && ./scripts/test-orders.sh`: PASS (integration test order & waha inbound store lulus dalam Docker PostgreSQL).
 - `flutter test`: PASS (125/125 test cases Flutter tetap lulus).
 
 **Next**
@@ -628,20 +628,20 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Goal**
 
-- Mengimplementasikan mekanisme deteksi dan penyelesaian konflik versi order pada aplikasi Flutter PesenHub saat terjadi mutasi bersamaan dari perangkat berbeda, mencegah duplikasi event order, menyediakan strategi resolusi eksplisit (server-wins, client-wins, merge), menyimpan audit log konflik tanpa PII, dan menampilkan UI resolusi responsif pada mobile dan tablet.
+- Mengimplementasikan mekanisme deteksi dan penyelesaian konflik versi order pada aplikasi Flutter Kivo.KasirPos saat terjadi mutasi bersamaan dari perangkat berbeda, mencegah duplikasi event order, menyediakan strategi resolusi eksplisit (server-wins, client-wins, merge), menyimpan audit log konflik tanpa PII, dan menampilkan UI resolusi responsif pada mobile dan tablet.
 
 **Changed**
 
-- Membuat model domain konflik di `pesenhub_app/lib/order/models/order_conflict.dart`: `ConflictType` enum (unsafeFinalState, unsafePaymentMismatch, unsafeVersionDrift, safeEditableField), `ResolutionStrategy` enum (serverWins, clientWins, merge, forceReload), `ConflictClassification` model, `ConflictClassifier.classify()` dengan prioritas 4 level, dan `ConflictResolver.resolve()` dengan guard unsafe.
-- Membuat `EventDeduplicator` di `pesenhub_app/lib/core/utils/event_deduplicator.dart` dengan bounded LRU set (default kapasitas 500, O(1) lookup dan eviction berbasis `LinkedHashSet`).
-- Membuat `OrderTimelineEvent` di `pesenhub_app/lib/order/models/order_timeline_event.dart` dengan static `deduplicate()` yang menghapus duplikat berdasarkan event ID lalu composite key `orderId_status_version`.
-- Membuat `ConflictAuditRepository` di `pesenhub_app/lib/data/local/conflict_audit_repository.dart` dengan CRUD SQLite untuk tabel `conflict_logs` dan masking PII pada kolom `customer_phone` di payload resolusi.
-- Membuat `ConflictResolutionDialog` di `pesenhub_app/lib/order/widgets/conflict_resolution_dialog.dart`: modal perbandingan side-by-side untuk safe conflict (3 tombol: Gunakan Server / Pertahankan Lokal / Gabungkan Catatan) dan unsafe conflict (1 tombol: Muat Ulang Data Server), responsif pada mobile dan tablet.
-- Memperbarui `LocalDatabase` di `pesenhub_app/lib/data/local/local_database.dart`: versi bumped ke 4, migrasi `_migrateToV4()` menambahkan tabel `conflict_logs` dengan indeks, `clearAllData()` diperluas untuk menghapus `conflict_logs`.
-- Memperbarui `QueueController` di `pesenhub_app/lib/queue/controllers/queue_controller.dart`: menambahkan `_deduplicator` field, `upsertOrder()` menerima `eventId` opsional dan menerapkan server-wins untuk status terminal serta PAID, `updateOrderStatus()` mengembalikan `bool` (false jika terminal), `applyConflictResolution()` dengan audit logging.
-- Memperbarui `OrderDetailController` di `pesenhub_app/lib/order/controllers/order_detail_controller.dart`: menambahkan `_activeConflict` field, getter `activeConflict`/`hasConflict`, integrasi `ConflictClassifier` di catch block, `resolveConflict()` method.
-- Memperbarui `OrderDetailView` di `pesenhub_app/lib/order/order_detail_view.dart`: banner konflik ditambahkan tombol "Pilih Resolusi Konflik" untuk safe conflict, toggle `AppBannerType` antara warning/error sesuai `classification.isSafe`.
-- Menambahkan test suite komprehensif di `pesenhub_app/test/conflict_handling_test.dart`: 13 test cases untuk 5 acceptance criteria groups (semua lulus).
+- Membuat model domain konflik di `KivoApp/lib/order/models/order_conflict.dart`: `ConflictType` enum (unsafeFinalState, unsafePaymentMismatch, unsafeVersionDrift, safeEditableField), `ResolutionStrategy` enum (serverWins, clientWins, merge, forceReload), `ConflictClassification` model, `ConflictClassifier.classify()` dengan prioritas 4 level, dan `ConflictResolver.resolve()` dengan guard unsafe.
+- Membuat `EventDeduplicator` di `KivoApp/lib/core/utils/event_deduplicator.dart` dengan bounded LRU set (default kapasitas 500, O(1) lookup dan eviction berbasis `LinkedHashSet`).
+- Membuat `OrderTimelineEvent` di `KivoApp/lib/order/models/order_timeline_event.dart` dengan static `deduplicate()` yang menghapus duplikat berdasarkan event ID lalu composite key `orderId_status_version`.
+- Membuat `ConflictAuditRepository` di `KivoApp/lib/data/local/conflict_audit_repository.dart` dengan CRUD SQLite untuk tabel `conflict_logs` dan masking PII pada kolom `customer_phone` di payload resolusi.
+- Membuat `ConflictResolutionDialog` di `KivoApp/lib/order/widgets/conflict_resolution_dialog.dart`: modal perbandingan side-by-side untuk safe conflict (3 tombol: Gunakan Server / Pertahankan Lokal / Gabungkan Catatan) dan unsafe conflict (1 tombol: Muat Ulang Data Server), responsif pada mobile dan tablet.
+- Memperbarui `LocalDatabase` di `KivoApp/lib/data/local/local_database.dart`: versi bumped ke 4, migrasi `_migrateToV4()` menambahkan tabel `conflict_logs` dengan indeks, `clearAllData()` diperluas untuk menghapus `conflict_logs`.
+- Memperbarui `QueueController` di `KivoApp/lib/queue/controllers/queue_controller.dart`: menambahkan `_deduplicator` field, `upsertOrder()` menerima `eventId` opsional dan menerapkan server-wins untuk status terminal serta PAID, `updateOrderStatus()` mengembalikan `bool` (false jika terminal), `applyConflictResolution()` dengan audit logging.
+- Memperbarui `OrderDetailController` di `KivoApp/lib/order/controllers/order_detail_controller.dart`: menambahkan `_activeConflict` field, getter `activeConflict`/`hasConflict`, integrasi `ConflictClassifier` di catch block, `resolveConflict()` method.
+- Memperbarui `OrderDetailView` di `KivoApp/lib/order/order_detail_view.dart`: banner konflik ditambahkan tombol "Pilih Resolusi Konflik" untuk safe conflict, toggle `AppBannerType` antara warning/error sesuai `classification.isSafe`.
+- Menambahkan test suite komprehensif di `KivoApp/test/conflict_handling_test.dart`: 13 test cases untuk 5 acceptance criteria groups (semua lulus).
 - Menambahkan dokumentasi arsitektur di `docs/CONFLICT_HANDLING_DEDUPLICATION.md`.
 
 **Decisions**
@@ -665,16 +665,16 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Goal**
 
-- Memungkinkan staf berwenang mengubah ketersediaan item menu secara cepat pada kasir mobile dan tablet PesenHub dengan umpan balik optimistik, proteksi role guard (staf aktif vs mode pantau), rollback otomatis ke state server bila terjadi kegagalan atau konflik versi (Invarian #8), sinkronisasi langsung ke katalog pemesanan POS agar item habis terkunci seketika, serta tata letak responsif pada mobile dan tablet.
+- Memungkinkan staf berwenang mengubah ketersediaan item menu secara cepat pada kasir mobile dan tablet Kivo.KasirPos dengan umpan balik optimistik, proteksi role guard (staf aktif vs mode pantau), rollback otomatis ke state server bila terjadi kegagalan atau konflik versi (Invarian #8), sinkronisasi langsung ke katalog pemesanan POS agar item habis terkunci seketika, serta tata letak responsif pada mobile dan tablet.
 
 **Changed**
 
-- Mengimplementasikan `MenuAvailabilityController` di `pesenhub_app/lib/menu/controllers/menu_availability_controller.dart` dengan role guard (`STAFF`), status filtering (`ALL`, `AVAILABLE`, `UNAVAILABLE`), category filtering, search dengan debounce 250ms, in-flight action protection, optimistic toggle, version contract (`PATCH /api/v1/admin/menus/{id}/availability`), rollback otomatis saat failure, serta callback sinkronisasi POS `onAvailabilityChanged`.
-- Membangun komponen UI `MenuAvailabilityCard` di `pesenhub_app/lib/menu/widgets/menu_availability_card.dart` dengan visual nama/SKU/kategori, badge status `Tersedia` (hijau) vs `Habis` (merah), chip versi `v{version}`, in-flight loading spinner, switch toggle ergonomis (>= 48px), dan penonaktifan interaksi dengan catatan otorisasi jika role bukan `STAFF`.
-- Membangun antarmuka `MenuAvailabilityView` di `pesenhub_app/lib/menu/menu_availability_view.dart` dengan header role status, banner aksi/error, input pencarian, filter chip status dan kategori, grid responsif 2 kolom pada tablet (>= 600dp) serta kolom tunggal pada mobile (< 600dp), lengkap dengan loading, empty, dan error state.
-- Memperbarui `MenuDestinationView` di `pesenhub_app/lib/shell/destination_views.dart` untuk menampilkan `MenuAvailabilityView` dan menyinkronkan ketersediaan menu ke katalog kasir POS.
-- Memperbaiki penanganan list defensif pada `MenuController.setCatalog` di `pesenhub_app/lib/menu/controllers/menu_controller.dart`.
-- Menambahkan unit dan widget tests komprehensif di `pesenhub_app/test/menu_availability_test.dart` (6 test cases menguji Criteria #1–#5) dan memastikan seluruh 78 test cases Flutter lulus.
+- Mengimplementasikan `MenuAvailabilityController` di `KivoApp/lib/menu/controllers/menu_availability_controller.dart` dengan role guard (`STAFF`), status filtering (`ALL`, `AVAILABLE`, `UNAVAILABLE`), category filtering, search dengan debounce 250ms, in-flight action protection, optimistic toggle, version contract (`PATCH /api/v1/admin/menus/{id}/availability`), rollback otomatis saat failure, serta callback sinkronisasi POS `onAvailabilityChanged`.
+- Membangun komponen UI `MenuAvailabilityCard` di `KivoApp/lib/menu/widgets/menu_availability_card.dart` dengan visual nama/SKU/kategori, badge status `Tersedia` (hijau) vs `Habis` (merah), chip versi `v{version}`, in-flight loading spinner, switch toggle ergonomis (>= 48px), dan penonaktifan interaksi dengan catatan otorisasi jika role bukan `STAFF`.
+- Membangun antarmuka `MenuAvailabilityView` di `KivoApp/lib/menu/menu_availability_view.dart` dengan header role status, banner aksi/error, input pencarian, filter chip status dan kategori, grid responsif 2 kolom pada tablet (>= 600dp) serta kolom tunggal pada mobile (< 600dp), lengkap dengan loading, empty, dan error state.
+- Memperbarui `MenuDestinationView` di `KivoApp/lib/shell/destination_views.dart` untuk menampilkan `MenuAvailabilityView` dan menyinkronkan ketersediaan menu ke katalog kasir POS.
+- Memperbaiki penanganan list defensif pada `MenuController.setCatalog` di `KivoApp/lib/menu/controllers/menu_controller.dart`.
+- Menambahkan unit dan widget tests komprehensif di `KivoApp/test/menu_availability_test.dart` (6 test cases menguji Criteria #1–#5) dan memastikan seluruh 78 test cases Flutter lulus.
 - Menambahkan dokumentasi arsitektur di `docs/MENU_AVAILABILITY.md`.
 
 **Validation**
@@ -682,7 +682,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `dart format --output=none --set-exit-if-changed .`: PASS.
 - `flutter analyze`: PASS (0 issue found).
 - `flutter test`: PASS (78/78 tests passed).
-- `cd pesenhub_be && ./run.sh check`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
 
 **Next**
 
@@ -696,11 +696,11 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- Mengimplementasikan `KdsController` di `pesenhub_app/lib/kds/controllers/kds_controller.dart` dengan filter status (`ALL`, `ACCEPTED`, `PREPARING`), sorting deterministik (overdue first, lalu FIFO timestamp), pencegahan double-action via `processingOrderIds`, dan aksi transisi 1-tap yang memperbarui state secara atomik.
-- Membangun komponen UI `KdsTicketCard` di `pesenhub_app/lib/kds/widgets/kds_ticket_card.dart` dengan visual badge sumber dan nama/nomor order, banner merah mencolok untuk tiket overdue (> 15 menit) beserta timer durasi, kontainer catatan bungkus pesanan takeaway, pemisahan item makanan dengan kuantitas tebal & sorotan level kepedasan, seksi minuman barista terpisah dengan ikon cangkir kopi, dan tombol aksi 1-tap kontekstual.
-- Membangun `KdsView` di `pesenhub_app/lib/kds/kds_view.dart` dengan filter chips status, tata letak adaptif (1 kolom pada layar mobile < 600dp, grid 2/3 kolom pada tablet >= 600dp / >= 960dp) tanpa horizontal overflow, dan penanganan state lengkap (`empty`, `loading`, `error`).
-- Menghubungkan `KdsView` ke `KdsDestinationView` di `pesenhub_app/lib/shell/destination_views.dart`.
-- Menambahkan unit dan widget tests komprehensif di `pesenhub_app/test/kds_test.dart` (5 test cases menguji Criteria #1–#5) dan memastikan seluruh 72 test cases Flutter lulus.
+- Mengimplementasikan `KdsController` di `KivoApp/lib/kds/controllers/kds_controller.dart` dengan filter status (`ALL`, `ACCEPTED`, `PREPARING`), sorting deterministik (overdue first, lalu FIFO timestamp), pencegahan double-action via `processingOrderIds`, dan aksi transisi 1-tap yang memperbarui state secara atomik.
+- Membangun komponen UI `KdsTicketCard` di `KivoApp/lib/kds/widgets/kds_ticket_card.dart` dengan visual badge sumber dan nama/nomor order, banner merah mencolok untuk tiket overdue (> 15 menit) beserta timer durasi, kontainer catatan bungkus pesanan takeaway, pemisahan item makanan dengan kuantitas tebal & sorotan level kepedasan, seksi minuman barista terpisah dengan ikon cangkir kopi, dan tombol aksi 1-tap kontekstual.
+- Membangun `KdsView` di `KivoApp/lib/kds/kds_view.dart` dengan filter chips status, tata letak adaptif (1 kolom pada layar mobile < 600dp, grid 2/3 kolom pada tablet >= 600dp / >= 960dp) tanpa horizontal overflow, dan penanganan state lengkap (`empty`, `loading`, `error`).
+- Menghubungkan `KdsView` ke `KdsDestinationView` di `KivoApp/lib/shell/destination_views.dart`.
+- Menambahkan unit dan widget tests komprehensif di `KivoApp/test/kds_test.dart` (5 test cases menguji Criteria #1–#5) dan memastikan seluruh 72 test cases Flutter lulus.
 - Menambahkan dokumentasi arsitektur di `docs/ADAPTIVE_KDS.md`.
 
 **Validation**
@@ -708,7 +708,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `dart format --output=none --set-exit-if-changed .`: PASS.
 - `flutter analyze`: PASS (0 issue found).
 - `flutter test`: PASS (72/72 tests passed).
-- `cd pesenhub_be && ./run.sh check`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
 
 **Next**
 
@@ -718,17 +718,17 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Goal**
 
-- Menampilkan detail operasional lengkap pesanan pada kasir mobile dan tablet PesenHub, memisahkan timeline status pesanan dari status pembayaran (Invarian #7), menangani konflik versi optimistik (_stale version conflict_) tanpa menimpa data server, menerapkan pembatasan hak akses (_role guard_), serta menyajikan tepat satu aksi status utama kontekstual sesuai state saat ini (misal: `PREPARING` -> _"Tandai Siap"_ menuju `READY_FOR_PICKUP`).
+- Menampilkan detail operasional lengkap pesanan pada kasir mobile dan tablet Kivo.KasirPos, memisahkan timeline status pesanan dari status pembayaran (Invarian #7), menangani konflik versi optimistik (_stale version conflict_) tanpa menimpa data server, menerapkan pembatasan hak akses (_role guard_), serta menyajikan tepat satu aksi status utama kontekstual sesuai state saat ini (misal: `PREPARING` -> _"Tandai Siap"_ menuju `READY_FOR_PICKUP`).
 
 **Changed**
 
-- Menambahkan model `OrderAction` di `pesenhub_app/lib/order/models/order_action.dart` (`targetStatus`, `label`, `icon`, `isDestructive`, `helperText`).
-- Mengimplementasikan `OrderDetailController` di `pesenhub_app/lib/order/controllers/order_detail_controller.dart` dengan role guard (`STAFF`, `KDS`, `CUSTOMER`), seleksi tepat satu `primaryAction` kontekstual, aksi sekunder, dan penanganan konkurensi versi optimistik (`VERSION_CONFLICT`) yang memuat state terbaru tanpa overwrite.
-- Membangun komponen UI `OrderStatusTimeline` di `pesenhub_app/lib/order/widgets/order_status_timeline.dart` yang memvisualisasikan siklus pesanan (`Diterima` -> `Memasak` -> `Siap Diambil` -> `Selesai`) secara terpisah dari status pembayaran.
-- Membangun komponen UI `OrderPaymentCard` di `pesenhub_app/lib/order/widgets/order_payment_card.dart` yang menyajikan status pembayaran independen (`UNPAID`, `PAID`, `FAILED`, `REFUNDED`) dan nilai total transaksi.
-- Membangun `OrderDetailView` di `pesenhub_app/lib/order/order_detail_view.dart` dengan header nomor order dan versi, banner peringatan konflik versi dengan tombol reload, informasi pelanggan & layanan (makan di tempat vs bungkus beserta catatan kemasan), daftar item menu dengan pemisahan barista drinks, serta tombol aksi primer kontekstual dan aksi sekunder.
-- Mengintegrasikan `OrderDetailView` ke dalam antrean order `OrderQueueCard` dan `QueueView` di `pesenhub_app/lib/queue/` via callback `onTap`.
-- Menambahkan test suite komprehensif di `pesenhub_app/test/order_detail_test.dart` (6 test cases menguji Criteria #1–#5) dan memastikan seluruh 67 test cases Flutter lulus.
+- Menambahkan model `OrderAction` di `KivoApp/lib/order/models/order_action.dart` (`targetStatus`, `label`, `icon`, `isDestructive`, `helperText`).
+- Mengimplementasikan `OrderDetailController` di `KivoApp/lib/order/controllers/order_detail_controller.dart` dengan role guard (`STAFF`, `KDS`, `CUSTOMER`), seleksi tepat satu `primaryAction` kontekstual, aksi sekunder, dan penanganan konkurensi versi optimistik (`VERSION_CONFLICT`) yang memuat state terbaru tanpa overwrite.
+- Membangun komponen UI `OrderStatusTimeline` di `KivoApp/lib/order/widgets/order_status_timeline.dart` yang memvisualisasikan siklus pesanan (`Diterima` -> `Memasak` -> `Siap Diambil` -> `Selesai`) secara terpisah dari status pembayaran.
+- Membangun komponen UI `OrderPaymentCard` di `KivoApp/lib/order/widgets/order_payment_card.dart` yang menyajikan status pembayaran independen (`UNPAID`, `PAID`, `FAILED`, `REFUNDED`) dan nilai total transaksi.
+- Membangun `OrderDetailView` di `KivoApp/lib/order/order_detail_view.dart` dengan header nomor order dan versi, banner peringatan konflik versi dengan tombol reload, informasi pelanggan & layanan (makan di tempat vs bungkus beserta catatan kemasan), daftar item menu dengan pemisahan barista drinks, serta tombol aksi primer kontekstual dan aksi sekunder.
+- Mengintegrasikan `OrderDetailView` ke dalam antrean order `OrderQueueCard` dan `QueueView` di `KivoApp/lib/queue/` via callback `onTap`.
+- Menambahkan test suite komprehensif di `KivoApp/test/order_detail_test.dart` (6 test cases menguji Criteria #1–#5) dan memastikan seluruh 67 test cases Flutter lulus.
 - Menambahkan dokumentasi di `docs/ORDER_DETAIL_TIMELINE_ACTIONS.md`.
 
 **Validation**
@@ -736,7 +736,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `dart format --output=none --set-exit-if-changed .`: PASS.
 - `flutter analyze`: PASS (0 issue found).
 - `flutter test`: PASS (67/67 tests passed).
-- `cd pesenhub_be && ./run.sh check`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
 
 **Next**
 
@@ -746,17 +746,17 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Goal**
 
-- Menyediakan katalog menu interaktif untuk kasir POS/KDS PesenHub yang mendukung pencarian menu dengan debounce, filter kategori, penandaan status ketersediaan item (_unavailable/habis_), konfigurasi modifier (_level kepedasan_, _topping_, _varian manis_) sesuai batasan backend, perhitungan harga dinamis, serta validasi _required modifier_ sebelum masuk ke keranjang pesanan.
+- Menyediakan katalog menu interaktif untuk kasir POS/KDS Kivo.KasirPos yang mendukung pencarian menu dengan debounce, filter kategori, penandaan status ketersediaan item (_unavailable/habis_), konfigurasi modifier (_level kepedasan_, _topping_, _varian manis_) sesuai batasan backend, perhitungan harga dinamis, serta validasi _required modifier_ sebelum masuk ke keranjang pesanan.
 
 **Changed**
 
-- Menambahkan model domain menu di `pesenhub_app/lib/menu/models/`: `menu_category.dart`, `menu_option.dart`, `menu_modifier_group.dart`, `menu_item.dart`, `menu_state.dart`, dan `sample_menu_data.dart`.
-- Mengimplementasikan `MenuController` di `pesenhub_app/lib/menu/controllers/menu_controller.dart` dengan debounce search 250ms, pemilihan kategori, dan kalkulasi counter item.
-- Mengimplementasikan `ModifierSelectionState` di `pesenhub_app/lib/menu/controllers/modifier_selection_state.dart` dengan validasi batasan `minSelect` & `maxSelect` backend, pencegahan pemilihan opsi habis, stepper kuantitas, dan perhitungan harga dinamis.
-- Membangun komponen UI scannable di `pesenhub_app/lib/menu/widgets/`: `menu_item_card.dart` (layout tahan overflow dengan harga dan tombol vertikal), `menu_category_filter.dart` (chip kategori horizontal), dan `modifier_config_dialog.dart` (dialog/bottom sheet adaptif konfigurasi modifier).
-- Membangun `MenuCatalogView` di `pesenhub_app/lib/menu/menu_catalog_view.dart` dengan grid adaptif (2 kolom ponsel, 3 kolom tablet) dan dukungan state lengkap.
-- Mengintegrasikan `MenuCatalogView` ke dalam `MenuDestinationView` di `pesenhub_app/lib/shell/destination_views.dart`.
-- Menambahkan test suite komprehensif di `pesenhub_app/test/menu_catalog_test.dart` (7 test cases menguji Criteria #1–#5) dan memastikan seluruh 54 test cases Flutter lulus.
+- Menambahkan model domain menu di `KivoApp/lib/menu/models/`: `menu_category.dart`, `menu_option.dart`, `menu_modifier_group.dart`, `menu_item.dart`, `menu_state.dart`, dan `sample_menu_data.dart`.
+- Mengimplementasikan `MenuController` di `KivoApp/lib/menu/controllers/menu_controller.dart` dengan debounce search 250ms, pemilihan kategori, dan kalkulasi counter item.
+- Mengimplementasikan `ModifierSelectionState` di `KivoApp/lib/menu/controllers/modifier_selection_state.dart` dengan validasi batasan `minSelect` & `maxSelect` backend, pencegahan pemilihan opsi habis, stepper kuantitas, dan perhitungan harga dinamis.
+- Membangun komponen UI scannable di `KivoApp/lib/menu/widgets/`: `menu_item_card.dart` (layout tahan overflow dengan harga dan tombol vertikal), `menu_category_filter.dart` (chip kategori horizontal), dan `modifier_config_dialog.dart` (dialog/bottom sheet adaptif konfigurasi modifier).
+- Membangun `MenuCatalogView` di `KivoApp/lib/menu/menu_catalog_view.dart` dengan grid adaptif (2 kolom ponsel, 3 kolom tablet) dan dukungan state lengkap.
+- Mengintegrasikan `MenuCatalogView` ke dalam `MenuDestinationView` di `KivoApp/lib/shell/destination_views.dart`.
+- Menambahkan test suite komprehensif di `KivoApp/test/menu_catalog_test.dart` (7 test cases menguji Criteria #1–#5) dan memastikan seluruh 54 test cases Flutter lulus.
 - Menambahkan dokumentasi di `docs/MENU_CATALOG_MODIFIERS.md`.
 
 **Validation**
@@ -764,7 +764,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `dart format --output=none --set-exit-if-changed .`: PASS.
 - `flutter analyze`: PASS (0 issue found).
 - `flutter test`: PASS (54/54 tests passed).
-- `cd pesenhub_be && ./run.sh check`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
 
 **Next**
 
@@ -774,19 +774,19 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Goal**
 
-- Menyediakan antrean order terpadu (_Unified Order Queue_) pada aplikasi kasir POS/KDS PesenHub yang menggabungkan seluruh sumber pesanan (`WHATSAPP`, `CASHIER_MANUAL`, `CUSTOMER_WEB`), menandai pesanan baru & terlambat (_late/overdue_ > 15 mnt), menampilkan minuman dan catatan bungkus secara langsung pada kartu tanpa perlu membuka layar baru, serta menjamin pengurutan stabil dan deduplikasi saat konsumsi event real-time atau rekoneksi.
+- Menyediakan antrean order terpadu (_Unified Order Queue_) pada aplikasi kasir POS/KDS Kivo.KasirPos yang menggabungkan seluruh sumber pesanan (`WHATSAPP`, `CASHIER_MANUAL`, `CUSTOMER_WEB`), menandai pesanan baru & terlambat (_late/overdue_ > 15 mnt), menampilkan minuman dan catatan bungkus secara langsung pada kartu tanpa perlu membuka layar baru, serta menjamin pengurutan stabil dan deduplikasi saat konsumsi event real-time atau rekoneksi.
 
 **Changed**
 
-- Menambahkan model `QueueOrderItem` di `pesenhub_app/lib/queue/models/queue_order_item.dart` (`name`, `quantity`, `unitPrice`, `notes`, `isDrink`).
-- Menambahkan model `QueueOrder` di `pesenhub_app/lib/queue/models/queue_order.dart` (`id`, `orderNumber`, `customerName`, `customerPhone`, `source`, `orderStatus`, `paymentStatus`, `isTakeaway`, `takeawayNotes`, `items`, `createdAt`, `version`, `isOverdue`, `drinkItems`, `foodItems`).
-- Menambahkan model state `QueueState` di `pesenhub_app/lib/queue/models/queue_state.dart` (`loading`, `success`, `empty`, `error`, `isStale`, `isOffline`).
-- Mengimplementasikan `QueueController` di `pesenhub_app/lib/queue/controllers/queue_controller.dart` dengan pemetaan idempoten `Map<String, QueueOrder>` untuk deduplikasi, penanganan versi event real-time, filter status & kanal, dan stable sorting (overdue first, lalu PENDING FIFO).
-- Membangun `OrderQueueCard` di `pesenhub_app/lib/queue/widgets/order_queue_card.dart` dengan badge sumber 3 kanal MVP (`AppStatusBadge.source`), alert banner merah untuk pesanan terlambat, sorotan khusus minuman barista, detail catatan bungkus takeaway, dan tombol aksi kontekstual langsung.
-- Membangun `QueueFilterBar` di `pesenhub_app/lib/queue/widgets/queue_filter_bar.dart` dengan status chips ber-counter, pilihan kanal sumber, dan pencarian teks.
-- Mengimplementasikan `QueueView` di `pesenhub_app/lib/queue/queue_view.dart` dengan tata letak adaptif (1 kolom pada mobile, 2 kolom pada tablet) dan dukungan penuh untuk loading, empty, error, serta stale/offline banner.
-- Mengintegrasikan `QueueView` ke dalam `QueueDestinationView` di `pesenhub_app/lib/shell/destination_views.dart`.
-- Menambahkan test suite komprehensif di `pesenhub_app/test/queue_test.dart` (7 test cases menguji Criteria #1–#5) dan memastikan seluruh 47 test cases Flutter lulus.
+- Menambahkan model `QueueOrderItem` di `KivoApp/lib/queue/models/queue_order_item.dart` (`name`, `quantity`, `unitPrice`, `notes`, `isDrink`).
+- Menambahkan model `QueueOrder` di `KivoApp/lib/queue/models/queue_order.dart` (`id`, `orderNumber`, `customerName`, `customerPhone`, `source`, `orderStatus`, `paymentStatus`, `isTakeaway`, `takeawayNotes`, `items`, `createdAt`, `version`, `isOverdue`, `drinkItems`, `foodItems`).
+- Menambahkan model state `QueueState` di `KivoApp/lib/queue/models/queue_state.dart` (`loading`, `success`, `empty`, `error`, `isStale`, `isOffline`).
+- Mengimplementasikan `QueueController` di `KivoApp/lib/queue/controllers/queue_controller.dart` dengan pemetaan idempoten `Map<String, QueueOrder>` untuk deduplikasi, penanganan versi event real-time, filter status & kanal, dan stable sorting (overdue first, lalu PENDING FIFO).
+- Membangun `OrderQueueCard` di `KivoApp/lib/queue/widgets/order_queue_card.dart` dengan badge sumber 3 kanal MVP (`AppStatusBadge.source`), alert banner merah untuk pesanan terlambat, sorotan khusus minuman barista, detail catatan bungkus takeaway, dan tombol aksi kontekstual langsung.
+- Membangun `QueueFilterBar` di `KivoApp/lib/queue/widgets/queue_filter_bar.dart` dengan status chips ber-counter, pilihan kanal sumber, dan pencarian teks.
+- Mengimplementasikan `QueueView` di `KivoApp/lib/queue/queue_view.dart` dengan tata letak adaptif (1 kolom pada mobile, 2 kolom pada tablet) dan dukungan penuh untuk loading, empty, error, serta stale/offline banner.
+- Mengintegrasikan `QueueView` ke dalam `QueueDestinationView` di `KivoApp/lib/shell/destination_views.dart`.
+- Menambahkan test suite komprehensif di `KivoApp/test/queue_test.dart` (7 test cases menguji Criteria #1–#5) dan memastikan seluruh 47 test cases Flutter lulus.
 - Menambahkan dokumentasi di `docs/UNIFIED_ORDER_QUEUE.md`.
 
 **Validation**
@@ -794,7 +794,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `dart format --output=none --set-exit-if-changed .`: PASS.
 - `flutter analyze`: PASS (0 issue found).
 - `flutter test`: PASS (47/47 tests passed).
-- `cd pesenhub_be && ./run.sh check`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
 
 **Next**
 
@@ -804,16 +804,16 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Goal**
 
-- Menyediakan dashboard ringkasan operasional kasir PesenHub yang scannable, menampilkan count antrean per status, overdue alert, antrean sinkronisasi offline, penanda keusangan data (stale/offline timestamp), serta akses 1-tap ke alur utama (POS, Antrean, KDS).
+- Menyediakan dashboard ringkasan operasional kasir Kivo.KasirPos yang scannable, menampilkan count antrean per status, overdue alert, antrean sinkronisasi offline, penanda keusangan data (stale/offline timestamp), serta akses 1-tap ke alur utama (POS, Antrean, KDS).
 
 **Changed**
 
-- Menambahkan model snapshot data operasional `OperationalSummary` di `pesenhub_app/lib/dashboard/models/operational_summary.dart` (`pendingCount`, `preparingCount`, `readyCount`, `overdueCount`, `completedCount`, `pendingSyncCount`, `lastUpdatedAt`, `isStale`, `isOffline`).
-- Menambahkan representasi presentation state `DashboardState` di `pesenhub_app/lib/dashboard/models/dashboard_state.dart` (`loading`, `success`, `empty`, `error`).
-- Membangun komponen UI metrik scannable di `pesenhub_app/lib/dashboard/widgets/`: `metric_card.dart` (target sentuh >= 48px, kontras tinggi, alert border) dan `freshness_indicator.dart` (timestamp format HH:mm, badge offline outbox, dan warning banner).
-- Mengimplementasikan `DashboardView` di `pesenhub_app/lib/dashboard/dashboard_view.dart` dengan quick action banner 1-tap, grid metrik adaptif (2 kolom mobile, 3 kolom tablet), dan dukungan state lengkap.
-- Mengintegrasikan destinasi `dashboard` pada `AppDestination` dan menghubungkan `DashboardView` ke `AppShell` di `pesenhub_app/lib/shell/app_shell.dart` dengan navigasi 1-tap ke POS, Antrean, dan KDS, serta membungkus `NavigationRail` agar bebas overflow pada layar dengan tinggi terbatas.
-- Menambahkan test suite komprehensif di `pesenhub_app/test/dashboard_test.dart` (7 test cases) dan memperbarui `test/app_shell_test.dart` serta `test/widget_test.dart` (40 total test cases lulus).
+- Menambahkan model snapshot data operasional `OperationalSummary` di `KivoApp/lib/dashboard/models/operational_summary.dart` (`pendingCount`, `preparingCount`, `readyCount`, `overdueCount`, `completedCount`, `pendingSyncCount`, `lastUpdatedAt`, `isStale`, `isOffline`).
+- Menambahkan representasi presentation state `DashboardState` di `KivoApp/lib/dashboard/models/dashboard_state.dart` (`loading`, `success`, `empty`, `error`).
+- Membangun komponen UI metrik scannable di `KivoApp/lib/dashboard/widgets/`: `metric_card.dart` (target sentuh >= 48px, kontras tinggi, alert border) dan `freshness_indicator.dart` (timestamp format HH:mm, badge offline outbox, dan warning banner).
+- Mengimplementasikan `DashboardView` di `KivoApp/lib/dashboard/dashboard_view.dart` dengan quick action banner 1-tap, grid metrik adaptif (2 kolom mobile, 3 kolom tablet), dan dukungan state lengkap.
+- Mengintegrasikan destinasi `dashboard` pada `AppDestination` dan menghubungkan `DashboardView` ke `AppShell` di `KivoApp/lib/shell/app_shell.dart` dengan navigasi 1-tap ke POS, Antrean, dan KDS, serta membungkus `NavigationRail` agar bebas overflow pada layar dengan tinggi terbatas.
+- Menambahkan test suite komprehensif di `KivoApp/test/dashboard_test.dart` (7 test cases) dan memperbarui `test/app_shell_test.dart` serta `test/widget_test.dart` (40 total test cases lulus).
 - Menambahkan dokumentasi di `docs/CASHIER_DASHBOARD.md`.
 
 **Validation**
@@ -821,7 +821,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `dart format --output=none --set-exit-if-changed .`: PASS.
 - `flutter analyze`: PASS (0 issue found).
 - `flutter test`: PASS (40/40 tests passed).
-- `cd pesenhub_be && ./run.sh check`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
 
 **Next**
 
@@ -831,15 +831,15 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Goal**
 
-- Menyediakan kerangka navigasi adaptif (App Shell) untuk aplikasi kasir (POS) dan dapur (KDS) PesenHub yang bekerja mulus pada viewport ponsel (< 600dp) dan tablet (>= 600dp), mempertahankan state saat rotasi layar atau resize, serta menangani system insets dan keyboard secara ergonomis.
+- Menyediakan kerangka navigasi adaptif (App Shell) untuk aplikasi kasir (POS) dan dapur (KDS) Kivo.KasirPos yang bekerja mulus pada viewport ponsel (< 600dp) dan tablet (>= 600dp), mempertahankan state saat rotasi layar atau resize, serta menangani system insets dan keyboard secara ergonomis.
 
 **Changed**
 
-- Menambahkan enum destinasi `AppDestination` di `pesenhub_app/lib/navigation/app_destination.dart` (`pos`, `queue`, `kds`, `menu`, `settings`).
-- Membangun tampilan placeholder berstruktur di `pesenhub_app/lib/shell/destination_views.dart`: `PosDestinationView` (dengan identitas pelanggan, pemilihan menu, total, dan submit), `QueueDestinationView` (antrean order aktif), `KdsDestinationView` (tiket memasak dapur), `MenuDestinationView` (toggle ketersediaan menu), dan `SettingsDestinationView` (pengaturan outlet dan akses katalog showcase).
-- Mengimplementasikan `AppShell` di `pesenhub_app/lib/shell/app_shell.dart` dengan scaffold adaptif tunggal, `NavigationBar` pada mobile (< 600dp), `NavigationRail` permanen di sisi kiri pada tablet (>= 600dp), header outlet dengan status koneksi (`Online`), serta retensi state tak terputus menggunakan `GlobalKey` dan `IndexedStack`.
-- Mengonfigurasi `PesenHubApp` di `pesenhub_app/lib/main.dart` untuk memuat `AppShell`.
-- Menambahkan unit dan widget tests komprehensif di `pesenhub_app/test/app_shell_test.dart` (menguji mobile navigation bar, tablet navigation rail, retensi state tab saat rotasi portrait/landscape, retensi input formulir saat window resize, simulasi keyboard insets, dan pergantian destinasi) serta memperbarui `test/widget_test.dart`.
+- Menambahkan enum destinasi `AppDestination` di `KivoApp/lib/navigation/app_destination.dart` (`pos`, `queue`, `kds`, `menu`, `settings`).
+- Membangun tampilan placeholder berstruktur di `KivoApp/lib/shell/destination_views.dart`: `PosDestinationView` (dengan identitas pelanggan, pemilihan menu, total, dan submit), `QueueDestinationView` (antrean order aktif), `KdsDestinationView` (tiket memasak dapur), `MenuDestinationView` (toggle ketersediaan menu), dan `SettingsDestinationView` (pengaturan outlet dan akses katalog showcase).
+- Mengimplementasikan `AppShell` di `KivoApp/lib/shell/app_shell.dart` dengan scaffold adaptif tunggal, `NavigationBar` pada mobile (< 600dp), `NavigationRail` permanen di sisi kiri pada tablet (>= 600dp), header outlet dengan status koneksi (`Online`), serta retensi state tak terputus menggunakan `GlobalKey` dan `IndexedStack`.
+- Mengonfigurasi `Kivo.KasirPosApp` di `KivoApp/lib/main.dart` untuk memuat `AppShell`.
+- Menambahkan unit dan widget tests komprehensif di `KivoApp/test/app_shell_test.dart` (menguji mobile navigation bar, tablet navigation rail, retensi state tab saat rotasi portrait/landscape, retensi input formulir saat window resize, simulasi keyboard insets, dan pergantian destinasi) serta memperbarui `test/widget_test.dart`.
 - Menambahkan dokumentasi spesifikasi di `docs/APP_SHELL_RESPONSIVE.md`.
 
 **Validation**
@@ -847,7 +847,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `dart format --output=none --set-exit-if-changed .`: PASS.
 - `flutter analyze`: PASS (0 issue found).
 - `flutter test`: PASS (33/33 tests passed).
-- `cd pesenhub_be && ./run.sh check`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
 
 **Next**
 
@@ -857,15 +857,15 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Goal**
 
-- Membangun fondasi visual dan interaksi yang konsisten untuk POS/KDS mobile & tablet PesenHub: token warna, tipografi, spacing, iconography, semantik status order/pembayaran (teks + ikon + warna), komponen interaktif dengan target sentuh minimal 48px, serta feedback states (loading, empty, error, banner).
+- Membangun fondasi visual dan interaksi yang konsisten untuk POS/KDS mobile & tablet Kivo.KasirPos: token warna, tipografi, spacing, iconography, semantik status order/pembayaran (teks + ikon + warna), komponen interaktif dengan target sentuh minimal 48px, serta feedback states (loading, empty, error, banner).
 
 **Changed**
 
-- Menambahkan token desain di `pesenhub_app/lib/theme/`: `app_colors.dart`, `app_typography.dart`, `app_spacing.dart`, `status_semantics.dart`, dan konfigurasi Material 3 `app_theme.dart`.
+- Menambahkan token desain di `KivoApp/lib/theme/`: `app_colors.dart`, `app_typography.dart`, `app_spacing.dart`, `status_semantics.dart`, dan konfigurasi Material 3 `app_theme.dart`.
 - Mengimplementasikan pemetaan status order (7 status), status pembayaran (5 status), dan sumber order (3 kanal) yang menjamin setiap status selalu memiliki label teks Indonesia dan ikon unik (tidak bergantung warna saja).
-- Membangun komponen UI inti di `pesenhub_app/lib/widgets/`: `app_button.dart` (target sentuh 48px, varian primary/secondary/outlined/danger, loading, disabled), `app_card.dart`, `app_status_badge.dart`, `app_text_field.dart`, `app_feedback.dart` (`AppLoadingState`, `AppEmptyState`, `AppErrorState`, `AppBanner`), dan `responsive_layout.dart` (breakpoint 600dp).
-- Menambahkan katalog showcase di `pesenhub_app/lib/showcase/design_system_showcase.dart` dan mengonfigurasikannya di `pesenhub_app/lib/main.dart`.
-- Menambahkan unit dan widget tests komprehensif di `pesenhub_app/test/design_system_test.dart` dan memperbarui `pesenhub_app/test/widget_test.dart`.
+- Membangun komponen UI inti di `KivoApp/lib/widgets/`: `app_button.dart` (target sentuh 48px, varian primary/secondary/outlined/danger, loading, disabled), `app_card.dart`, `app_status_badge.dart`, `app_text_field.dart`, `app_feedback.dart` (`AppLoadingState`, `AppEmptyState`, `AppErrorState`, `AppBanner`), dan `responsive_layout.dart` (breakpoint 600dp).
+- Menambahkan katalog showcase di `KivoApp/lib/showcase/design_system_showcase.dart` dan mengonfigurasikannya di `KivoApp/lib/main.dart`.
+- Menambahkan unit dan widget tests komprehensif di `KivoApp/test/design_system_test.dart` dan memperbarui `KivoApp/test/widget_test.dart`.
 - Menambahkan dokumentasi di `docs/FLUTTER_DESIGN_SYSTEM.md`.
 
 **Validation**
@@ -873,7 +873,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `dart format --output=none --set-exit-if-changed .`: PASS.
 - `flutter analyze`: PASS (0 issue found).
 - `flutter test`: PASS (27/27 tests passed).
-- `cd pesenhub_be && ./run.sh check`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
 
 **Next**
 
@@ -893,10 +893,10 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Validation**
 
-- `cd pesenhub_be && ./run.sh check`: PASS.
-- `cd pesenhub_be && ./scripts/test-migrations.sh`: PASS.
-- `cd pesenhub_be && ./scripts/test-orders.sh`: PASS.
-- `cd pesenhub_be && go test -race ./...`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
+- `cd KivoServer && ./scripts/test-migrations.sh`: PASS.
+- `cd KivoServer && ./scripts/test-orders.sh`: PASS.
+- `cd KivoServer && go test -race ./...`: PASS.
 - `flutter test`: PASS.
 - Parse `docs/api/openapi.yaml`: PASS.
 
@@ -922,10 +922,10 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Validation**
 
-- `cd pesenhub_be && ./run.sh check`: PASS.
-- `cd pesenhub_be && ./scripts/test-migrations.sh`: PASS.
-- `cd pesenhub_be && ./scripts/test-orders.sh`: PASS.
-- `cd pesenhub_be && go test -race ./...`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
+- `cd KivoServer && ./scripts/test-migrations.sh`: PASS.
+- `cd KivoServer && ./scripts/test-orders.sh`: PASS.
+- `cd KivoServer && go test -race ./...`: PASS.
 - Parse `docs/api/openapi.yaml`: PASS.
 
 **Known Issues**
@@ -955,10 +955,10 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Validation**
 
-- `cd pesenhub_be && ./run.sh check`: PASS.
-- `cd pesenhub_be && ./scripts/test-migrations.sh`: PASS.
-- `cd pesenhub_be && ./scripts/test-orders.sh`: PASS.
-- `cd pesenhub_be && go test -race ./...`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
+- `cd KivoServer && ./scripts/test-migrations.sh`: PASS.
+- `cd KivoServer && ./scripts/test-orders.sh`: PASS.
+- `cd KivoServer && go test -race ./...`: PASS.
 - Parse `docs/api/openapi.yaml`: PASS.
 
 **Known Issues**
@@ -986,10 +986,10 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Validation**
 
-- `cd pesenhub_be && ./run.sh check`: PASS.
-- `cd pesenhub_be && ./scripts/test-migrations.sh`: PASS.
-- `cd pesenhub_be && ./scripts/test-orders.sh`: PASS.
-- `cd pesenhub_be && go test -race ./...`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
+- `cd KivoServer && ./scripts/test-migrations.sh`: PASS.
+- `cd KivoServer && ./scripts/test-orders.sh`: PASS.
+- `cd KivoServer && go test -race ./...`: PASS.
 - Parse `docs/api/openapi.yaml`: PASS.
 
 **Known Issues**
@@ -1017,10 +1017,10 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Validation**
 
-- `cd pesenhub_be && ./run.sh check`: PASS.
-- `cd pesenhub_be && ./scripts/test-migrations.sh`: PASS.
-- `cd pesenhub_be && ./scripts/test-orders.sh`: PASS.
-- `cd pesenhub_be && go test -race ./...`: PASS.
+- `cd KivoServer && ./run.sh check`: PASS.
+- `cd KivoServer && ./scripts/test-migrations.sh`: PASS.
+- `cd KivoServer && ./scripts/test-orders.sh`: PASS.
+- `cd KivoServer && go test -race ./...`: PASS.
 - Parse `docs/api/openapi.yaml`: PASS.
 
 **Known Issues**
@@ -1179,7 +1179,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Validation**
 
-- `gofmt`, `pesenhub_be/run.sh check`, race test, `go vet`, dan parse OpenAPI YAML: PASS.
+- `gofmt`, `KivoServer/run.sh check`, race test, `go vet`, dan parse OpenAPI YAML: PASS.
 - Integration persistence tidak relevan karena issue ini tidak mengubah database atau endpoint domain.
 - Flutter tidak terdampak; contract menjadi input untuk #48/#49.
 
@@ -1291,7 +1291,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - GitHub branch protection, repository merge settings, dan label multi-issue: PASS melalui REST/CLI read-only verification.
 - Parse 10 file YAML, syntax JavaScript Contribution Policy, CODEOWNERS, documentation contract, dan `git diff --check`: PASS.
 - Secret-file tracking: PASS — tidak ada `.env`, `local.properties`, keystore, atau JKS tracked.
-- `pesenhub_be/run.sh check` dan `docker compose config --quiet`: PASS setelah retry di luar sandbox untuk izin loopback `httptest`; checksum `.env` tidak berubah.
+- `KivoServer/run.sh check` dan `docker compose config --quiet`: PASS setelah retry di luar sandbox untuk izin loopback `httptest`; checksum `.env` tidak berubah.
 - Flutter `pub get`, format check, analyze, dan test: PASS; hanya ada informasi tujuh transitive dependency dengan versi baru di luar constraint.
 - Contribution Policy, Backend Quality, dan Mobile Quality pada multi-issue PR #78: PASS.
 
@@ -1388,7 +1388,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - Repository root, branch `main`, dan tepat satu direktori `.git`: PASS; belum ada commit atau remote dan keduanya sengaja tidak dibuat tanpa tujuan remote/Issue yang nyata.
 - Parse seluruh sembilan file YAML dengan PyYAML: PASS.
 - `actionlint`: NOT_RUN — binary tidak tersedia dan tidak diinstal.
-- `pesenhub_be/run.sh check` dan `docker compose config --quiet`: PASS; checksum `pesenhub_be/.env` tetap `4e9f172047c7cc9f8ca11c8e7db683d4800b62676d41aff6c16b71b388821618`.
+- `KivoServer/run.sh check` dan `docker compose config --quiet`: PASS; checksum `KivoServer/.env` tetap `4e9f172047c7cc9f8ca11c8e7db683d4800b62676d41aff6c16b71b388821618`.
 - `flutter pub get`, `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, dan `flutter test`: PASS; hanya ada informasi tujuh dependency transitive dengan versi lebih baru yang tidak kompatibel dengan constraint saat ini.
 - Percobaan awal inisialisasi Git di sandbox gagal karena pembatasan filesystem; retry dengan izin yang disetujui berhasil. Tidak ada container dihentikan, volume dihapus, atau `.env` diubah.
 
@@ -1413,23 +1413,23 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- Membuat `pesenhub_be/ATURAN.md` sebagai panduan utama berbahasa Indonesia untuk arsitektur, prasyarat, setup, command harian, keamanan, development, dan troubleshooting.
-- Membuat executable `pesenhub_be/run.sh` dengan subcommand `help`, `setup`, `dev`, `start`, `build`, `rebuild`, `stop`, `down`, `restart`, `status`, `logs`, `health`, `test`, `check`, `fmt`, `migrate-up`, `migrate-down`, `migrate-status`, dan `version`.
-- Menjadikan `pesenhub_be/Makefile` wrapper tipis ke `run.sh` agar tidak ada recursion atau duplikasi logika.
-- Menambah mode read-only `status` pada `pesenhub_be/cmd/migrate/main.go` agar status migration dapat diperiksa memakai tool yang sama.
-- Memperbarui `pesenhub_be/README.md` dan `REQUIREMENTS.md`; membuat root `README.md` dengan quick start berbasis `run.sh`.
+- Membuat `KivoServer/ATURAN.md` sebagai panduan utama berbahasa Indonesia untuk arsitektur, prasyarat, setup, command harian, keamanan, development, dan troubleshooting.
+- Membuat executable `KivoServer/run.sh` dengan subcommand `help`, `setup`, `dev`, `start`, `build`, `rebuild`, `stop`, `down`, `restart`, `status`, `logs`, `health`, `test`, `check`, `fmt`, `migrate-up`, `migrate-down`, `migrate-status`, dan `version`.
+- Menjadikan `KivoServer/Makefile` wrapper tipis ke `run.sh` agar tidak ada recursion atau duplikasi logika.
+- Menambah mode read-only `status` pada `KivoServer/cmd/migrate/main.go` agar status migration dapat diperiksa memakai tool yang sama.
+- Memperbarui `KivoServer/README.md` dan `REQUIREMENTS.md`; membuat root `README.md` dengan quick start berbasis `run.sh`.
 - Membuat root `.gitignore` untuk `.env`, session/QR WAHA, log, dan artefak lokal Backend.
 
 **Validation**
 
-- `chmod +x pesenhub_be/run.sh`: PASS — mode aktual 775/executable.
-- `bash -n pesenhub_be/run.sh`: PASS.
-- `shellcheck pesenhub_be/run.sh`: NOT_RUN — `shellcheck` tidak tersedia dan tidak diinstal.
+- `chmod +x KivoServer/run.sh`: PASS — mode aktual 775/executable.
+- `bash -n KivoServer/run.sh`: PASS.
+- `shellcheck KivoServer/run.sh`: NOT_RUN — `shellcheck` tidak tersedia dan tidak diinstal.
 - `./run.sh`, `./run.sh help`, dan `./run.sh --help`: implementasi setara; `./run.sh help` dijalankan PASS.
 - `./run.sh version`: PASS — Go/image/Docker/Compose tampil tanpa secret.
 - `./run.sh setup`: PASS — Compose valid dan `.env` yang ada tidak ditimpa.
 - Checksum `.env` sebelum/sesudah setup dan lifecycle: PASS — tetap `8ac9dcd655290421541b77ca71a79f311c4b236a8834ecebcf65d3d92e8dbfe7`.
-- `./run.sh build`: PASS — image `pesenhub-api:dev` dibangun dan ukuran aktual `10,329,830` byte.
+- `./run.sh build`: PASS — image `kivo-api:dev` dibangun dan ukuran aktual `10,329,830` byte.
 - `./run.sh test`: PASS — seluruh unit test Go lulus.
 - `./run.sh check`: PASS — `go mod verify`, format check non-mutating, `go vet`, `go test`, dan Compose config lulus.
 - Input salah `restart unknown-service`, `logs unknown-service`, dan `unknown-command`: PASS — seluruhnya ditolak dengan pesan jelas dan exit code 1.
@@ -1437,7 +1437,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `./run.sh migrate-status`: PASS sebelum dan sesudah lifecycle — `version=1 dirty=false`, tanpa mutasi database.
 - Lifecycle `stop → start → health → down → dev → health`: PASS.
 - `./run.sh restart api`: PASS — service spesifik tervalidasi dan kembali healthy.
-- Identitas volume sebelum/sesudah lifecycle: PASS — tetap `pesenhub_postgres_data`, dibuat `2026-09-01T13:50:37+07:00`; tidak ada flag `-v` atau penghapusan volume.
+- Identitas volume sebelum/sesudah lifecycle: PASS — tetap `kivo_postgres_data`, dibuat `2026-09-01T13:50:37+07:00`; tidak ada flag `-v` atau penghapusan volume.
 - Status akhir: PASS — API healthy, PostgreSQL healthy pada host port 55432, WAHA container healthy pada port 3000.
 - Health akhir: PASS — live HTTP 200; ready HTTP 200 `degraded`, database `up`, WAHA `down` hanya karena session `default` belum dibuat.
 
@@ -1462,32 +1462,32 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- Memastikan target `pesenhub_be/` lama benar-benar kosong termasuk file tersembunyi, menghapusnya dengan `rmdir`, lalu memindahkan seluruh implementasi `BE/` menjadi `pesenhub_be/` menggunakan `mv` karena `.git/` bukan repository valid.
-- Tidak mengubah atau menghapus `pesenhub_app/`.
-- Menambah `pesenhub_be/Dockerfile` multi-stage dan `pesenhub_be/.dockerignore`.
-- Memperbarui `pesenhub_be/docker-compose.yml`, `.env.example`, `Makefile`, `README.md`, dan `REQUIREMENTS.md` untuk stack `api`, `postgres`, dan `waha`.
-- Memperbarui seluruh referensi struktur lama di root `PRD.md` dan `MEMORY.md` menjadi `pesenhub_be/` serta `pesenhub_app/`.
+- Memastikan target `KivoServer/` lama benar-benar kosong termasuk file tersembunyi, menghapusnya dengan `rmdir`, lalu memindahkan seluruh implementasi `BE/` menjadi `KivoServer/` menggunakan `mv` karena `.git/` bukan repository valid.
+- Tidak mengubah atau menghapus `KivoApp/`.
+- Menambah `KivoServer/Dockerfile` multi-stage dan `KivoServer/.dockerignore`.
+- Memperbarui `KivoServer/docker-compose.yml`, `.env.example`, `Makefile`, `README.md`, dan `REQUIREMENTS.md` untuk stack `api`, `postgres`, dan `waha`.
+- Memperbarui seluruh referensi struktur lama di root `PRD.md` dan `MEMORY.md` menjadi `KivoServer/` serta `KivoApp/`.
 
 **Decisions**
 
 - Builder dipatok ke `golang:1.26.0-alpine`, sesuai `go 1.26.0` pada `go.mod`; percobaan tag `golang:1.26.0-alpine3.24` gagal karena tag tersebut tidak tersedia.
-- Runtime dipatok ke `alpine:3.24.1`, memasang hanya `ca-certificates` dan `tzdata`, serta berjalan sebagai `pesenhub` UID/GID 10001.
-- Image runtime membawa binary statis `pesenhub-api`, binary migration `pesenhub-migrate`, SQL migration, dan asset web; tidak membawa Go toolchain atau source Go.
+- Runtime dipatok ke `alpine:3.24.1`, memasang hanya `ca-certificates` dan `tzdata`, serta berjalan sebagai `kivo` UID/GID 10001.
+- Image runtime membawa binary statis `kivo-api`, binary migration `kivo-migrate`, SQL migration, dan asset web; tidak membawa Go toolchain atau source Go.
 - PostgreSQL tetap `postgres:16-alpine`; WAHA tetap `devlikeapro/waha:latest-2026.8.1` dengan health endpoint `/api/server/status` yang tervalidasi HTTP 200.
 - Stack utama berjalan melalui Docker Compose. Mode `go run ./cmd/api` tetap didokumentasikan untuk development host.
 
 **Validation**
 
 - `git status`: FAIL — `.git/` ada tetapi kosong dan bukan repository Git valid; `git mv` tidak tersedia.
-- Audit `find pesenhub_be`: PASS — folder target lama kosong sebelum `rmdir`.
-- `rmdir pesenhub_be` dan `mv BE pesenhub_be`: PASS.
+- Audit `find KivoServer`: PASS — folder target lama kosong sebelum `rmdir`.
+- `rmdir KivoServer` dan `mv BE KivoServer`: PASS.
 - `go version`: PASS — `go1.26.0 linux/amd64` (hasil sesi tetap berlaku dan tidak ada instalasi/perubahan Go).
 - `docker version`: PASS — Engine client/server `29.6.1` (hasil sesi tetap berlaku).
 - `docker compose version`: PASS — `v5.2.0` (hasil sesi tetap berlaku).
 - `go mod tidy` dengan cache default: FAIL — cache `/home/yoga/.cache/go-build` read-only di sandbox.
-- `go mod tidy` dengan `GOCACHE=/tmp/pesenhub-go-cache`: PASS.
+- `go mod tidy` dengan `GOCACHE=/tmp/kivo-go-cache`: PASS.
 - `gofmt -w .`: PASS.
-- `go vet ./...` dengan `GOCACHE=/tmp/pesenhub-go-cache`: PASS.
+- `go vet ./...` dengan `GOCACHE=/tmp/kivo-go-cache`: PASS.
 - `go test ./...` dalam sandbox: FAIL — `httptest` tidak diizinkan membuka listener localhost.
 - `go test ./...` dengan izin localhost: PASS — seluruh package lulus.
 - `docker compose config`: PASS.
@@ -1501,11 +1501,11 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `curl /health/live`: PASS — HTTP 200, status `live`.
 - `curl /health/ready`: PASS — HTTP 200, database `up`, WAHA `down`, status `degraded` karena session `default` sengaja tidak dibuat.
 - `docker compose logs --no-color api|postgres|waha`: PASS — log diperiksa; tidak ditemukan credential aplikasi pada log API.
-- `docker image inspect pesenhub-api:dev`: PASS — ukuran `10,329,314` byte (sekitar 9.85 MiB), user `pesenhub:pesenhub`, entrypoint `/app/pesenhub-api`.
-- `docker history pesenhub-api:dev`: PASS — runtime berasal dari Alpine, binary/asset runtime saja; builder tidak masuk final layers.
+- `docker image inspect kivo-api:dev`: PASS — ukuran `10,329,314` byte (sekitar 9.85 MiB), user `kivo:kivo`, entrypoint `/app/kivo-api`.
+- `docker history kivo-api:dev`: PASS — runtime berasal dari Alpine, binary/asset runtime saja; builder tidak masuk final layers.
 - Pemeriksaan runtime dengan container sekali pakai: PASS — UID/GID 10001, `go-toolchain-absent`, `go-source-absent`.
 - `docker compose stop -t 10 api` lalu start kembali: PASS — SIGTERM menghasilkan log `API stopped` sebelum container berhenti.
-- Audit struktur dokumentasi: PASS — seluruh struktur aktif memakai `pesenhub_be/` dan `pesenhub_app/`; nama sumber lama hanya disebut pada catatan rename yang diwajibkan.
+- Audit struktur dokumentasi: PASS — seluruh struktur aktif memakai `KivoServer/` dan `KivoApp/`; nama sumber lama hanya disebut pada catatan rename yang diwajibkan.
 
 **Known Issues**
 
@@ -1527,11 +1527,11 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- Membuat `pesenhub_be/.env.example`, `pesenhub_be/.gitignore`, `pesenhub_be/docker-compose.yml`, `pesenhub_be/go.mod`, `pesenhub_be/go.sum`, `pesenhub_be/Makefile`, `pesenhub_be/README.md`, dan `pesenhub_be/REQUIREMENTS.md`.
-- Membuat bootstrap `pesenhub_be/cmd/api/main.go` dan runner migration `pesenhub_be/cmd/migrate/main.go`.
-- Membuat package `pesenhub_be/internal/config`, `pesenhub_be/internal/database`, `pesenhub_be/internal/health`, `pesenhub_be/internal/httpserver`, dan `pesenhub_be/internal/waha`, termasuk unit test config, health, dan WAHA.
-- Membuat migration reversible `pesenhub_be/migrations/000001_create_app_metadata.{up,down}.sql` dan placeholder `pesenhub_be/web/index.html`.
-- Memperbarui `MEMORY.md`; tidak mengubah aplikasi Flutter yang sudah ada di `pesenhub_app/`.
+- Membuat `KivoServer/.env.example`, `KivoServer/.gitignore`, `KivoServer/docker-compose.yml`, `KivoServer/go.mod`, `KivoServer/go.sum`, `KivoServer/Makefile`, `KivoServer/README.md`, dan `KivoServer/REQUIREMENTS.md`.
+- Membuat bootstrap `KivoServer/cmd/api/main.go` dan runner migration `KivoServer/cmd/migrate/main.go`.
+- Membuat package `KivoServer/internal/config`, `KivoServer/internal/database`, `KivoServer/internal/health`, `KivoServer/internal/httpserver`, dan `KivoServer/internal/waha`, termasuk unit test config, health, dan WAHA.
+- Membuat migration reversible `KivoServer/migrations/000001_create_app_metadata.{up,down}.sql` dan placeholder `KivoServer/web/index.html`.
+- Memperbarui `MEMORY.md`; tidak mengubah aplikasi Flutter yang sudah ada di `KivoApp/`.
 
 **Decisions**
 
@@ -1559,12 +1559,12 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - `go run ./cmd/api` dengan `DATABASE_PORT=55432`: PASS — dijalankan langsung dari workspace.
 - `curl http://localhost:8080/health/live`: PASS — HTTP 200, status `live`.
 - `curl http://localhost:8080/health/ready`: PASS — HTTP 200, database `up`, WAHA `down`, status `degraded` karena tidak ada session yang dipasangkan.
-- `curl http://localhost:8080/`: PASS — placeholder PesenHub tersaji.
+- `curl http://localhost:8080/`: PASS — placeholder Kivo.KasirPos tersaji.
 - Penghentian API dengan SIGINT: PASS — log `API stopped` membuktikan graceful shutdown.
 
 **Known Issues**
 
-- Default port PostgreSQL 5432 sedang ditempati `abel-postgres`; service PesenHub tervalidasi pada override host port 55432. Container pengguna tidak dihentikan atau diubah.
+- Default port PostgreSQL 5432 sedang ditempati `abel-postgres`; service Kivo.KasirPos tervalidasi pada override host port 55432. Container pengguna tidak dihentikan atau diubah.
 - WAHA container sehat, tetapi readiness melaporkan WAHA `down` karena session `default` sengaja tidak dibuat/dipasangkan pada Phase 0.
 - Repository root belum berupa Git repository, sehingga status perubahan Git dan efektivitas ignore belum dapat diverifikasi lewat `git status`.
 - Exit criteria Phase 0 keseluruhan belum terpenuhi: pertanyaan bisnis, CI, spike Flutter, webhook WAHA/pesan dev, Hermes, dan Midtrans masih terbuka. Status tetap `IN_PROGRESS`.
@@ -1582,15 +1582,15 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- `pesenhub_app/lib/data/local/models/outbox_mutation.dart`: Model `OutboxMutation` dan enum `OutboxSyncStatus` (`pending`, `syncing`, `synced`, `failedTransient`, `failedPermanent`) dengan serialisasi `toMap`/`fromMap` dan helper `isReadyForSync`.
-- `pesenhub_app/lib/data/local/local_database.dart`: Upgrade database version ke `v3` dengan migration `_migrateToV3` membuat tabel `outbox_mutations` dan indeks komposit `(sync_status, next_retry_at)` serta `(client_order_id)`.
-- `pesenhub_app/lib/data/local/outbox_repository.dart`: Repository atomic outbox SQLite (`enqueueMutation`, `getPendingMutations`, `markSyncing`, `markSynced`, `markTransientFailure`, `markPermanentFailure`, `getPendingCount`, dsb.).
-- `pesenhub_app/lib/data/sync/sync_service.dart`: Engine background synchronization dengan penjadwalan berurutan FIFO, exponential backoff ($1\text{s} \times 2^{\text{retry}}$, max 60s), idempotency contract handling (409 Conflict diakui sebagai successful ACK tanpa duplikasi), dan reaktif state `SyncServiceState`.
-- `pesenhub_app/lib/cart/models/cart_order_draft.dart`: Penambahan `toJson()` untuk serialisasi aman payload outbox.
-- `pesenhub_app/lib/cart/controllers/cart_controller.dart`: Penambahan `submitOfflineOrder` yang menyimpan pesanan ke SQLite lokal dengan status `PENDING` dan memasukkan mutasi ke SQLite outbox secara aman (PII masking `0812****7890` untuk nomor telepon), serta helper `addItem`.
-- `pesenhub_app/lib/widgets/sync_status_badge.dart`: Komponen UI status sinkronisasi reaktif (Syncing spinner, Permanent Error alert, Pending Offline count, Idle/Synced badge) adaptif mobile dan tablet.
+- `KivoApp/lib/data/local/models/outbox_mutation.dart`: Model `OutboxMutation` dan enum `OutboxSyncStatus` (`pending`, `syncing`, `synced`, `failedTransient`, `failedPermanent`) dengan serialisasi `toMap`/`fromMap` dan helper `isReadyForSync`.
+- `KivoApp/lib/data/local/local_database.dart`: Upgrade database version ke `v3` dengan migration `_migrateToV3` membuat tabel `outbox_mutations` dan indeks komposit `(sync_status, next_retry_at)` serta `(client_order_id)`.
+- `KivoApp/lib/data/local/outbox_repository.dart`: Repository atomic outbox SQLite (`enqueueMutation`, `getPendingMutations`, `markSyncing`, `markSynced`, `markTransientFailure`, `markPermanentFailure`, `getPendingCount`, dsb.).
+- `KivoApp/lib/data/sync/sync_service.dart`: Engine background synchronization dengan penjadwalan berurutan FIFO, exponential backoff ($1\text{s} \times 2^{\text{retry}}$, max 60s), idempotency contract handling (409 Conflict diakui sebagai successful ACK tanpa duplikasi), dan reaktif state `SyncServiceState`.
+- `KivoApp/lib/cart/models/cart_order_draft.dart`: Penambahan `toJson()` untuk serialisasi aman payload outbox.
+- `KivoApp/lib/cart/controllers/cart_controller.dart`: Penambahan `submitOfflineOrder` yang menyimpan pesanan ke SQLite lokal dengan status `PENDING` dan memasukkan mutasi ke SQLite outbox secara aman (PII masking `0812****7890` untuk nomor telepon), serta helper `addItem`.
+- `KivoApp/lib/widgets/sync_status_badge.dart`: Komponen UI status sinkronisasi reaktif (Syncing spinner, Permanent Error alert, Pending Offline count, Idle/Synced badge) adaptif mobile dan tablet.
 - `docs/OFFLINE_OUTBOX_SYNC.md`: Dokumentasi arsitektur offline outbox pattern, state machine, idempotency acknowledgment, dan backoff algorithm.
-- `pesenhub_app/test/outbox_sync_test.dart`: Test suite komprehensif menguji 5 acceptance criteria (durable restart, sequential ack, idempotent deduplication, exponential backoff & permanent failure, UI status badge responsiveness mobile & tablet).
+- `KivoApp/test/outbox_sync_test.dart`: Test suite komprehensif menguji 5 acceptance criteria (durable restart, sequential ack, idempotent deduplication, exponential backoff & permanent failure, UI status badge responsiveness mobile & tablet).
 
 **Decisions**
 
@@ -1668,7 +1668,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 - Added `POST /api/v1/auth/login` with strict 4 KiB JSON input, bcrypt verification, generic failures, five-attempt rate limiting, request IDs, and HMAC-SHA256 sessions with an 8-hour default/24-hour maximum TTL.
 - Extended authentication middleware to accept signed app sessions while preserving exact static service-token compatibility for existing integrations.
-- Added Flutter login/session state, platform secure storage, startup restore, expiry handling, logout cleanup, and runtime REST/WebSocket token providers. `PESENHUB_API_TOKEN` was removed from Flutter configuration and missing backend configuration no longer opens the operational shell.
+- Added Flutter login/session state, platform secure storage, startup restore, expiry handling, logout cleanup, and runtime REST/WebSocket token providers. `KIVO_API_TOKEN` was removed from Flutter configuration and missing backend configuration no longer opens the operational shell.
 - Updated OpenAPI, canonical contract fixture v2, environment/setup docs, and `docs/SINGLE_OUTLET_LOGIN.md`.
 
 **Validation**
@@ -1725,7 +1725,7 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 - Full test suite `flutter test`: All 214 tests PASS.
 - `flutter analyze`: No issues found.
 - `dart format --output=none --set-exit-if-changed .`: Formatted and clean.
-- Backend `pesenhub_be/run.sh check`: All modules verified, [OK].
+- Backend `KivoServer/run.sh check`: All modules verified, [OK].
 
 **Next**
 
@@ -1739,11 +1739,11 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- `pesenhub_be/internal/hermes/name_extractor.go`: Memperluas kamus `commonNonNames` dengan kata-kata finansial/checkout, fulfillment, flow/navigasi, dan konfirmasi. Menambahkan `cutWords` di `cleanCandidateName`.
-- `pesenhub_be/internal/hermes/service.go`: Memperketat `cleanCustomerName` agar memfilter honorifik di awal dan menolak multi-kata non-nama. Menyanitasi `profile.DisplayName` dari `customerMemory`.
-- `pesenhub_be/internal/hermes/client.go`: Menyertakan potongan body respons saat HTTP status upstream LLM bukan 200 untuk visibilitas error provider.
-- `pesenhub_be/run.sh`: Menambahkan fallback `GOCACHE` jika `/tmp/pesenhub-go-cache` tidak dapat ditulisi.
-- 9Router combo `pesenhub`: Mengonfigurasi prioritas model Kiro `["kr/deepseek-3.2", "kr/auto", "kr/qwen3-coder-next"]` dengan failover `["gemini/gemini-3.8-flash", "gemini/gemini-3.7-flash"]`.
+- `KivoServer/internal/hermes/name_extractor.go`: Memperluas kamus `commonNonNames` dengan kata-kata finansial/checkout, fulfillment, flow/navigasi, dan konfirmasi. Menambahkan `cutWords` di `cleanCandidateName`.
+- `KivoServer/internal/hermes/service.go`: Memperketat `cleanCustomerName` agar memfilter honorifik di awal dan menolak multi-kata non-nama. Menyanitasi `profile.DisplayName` dari `customerMemory`.
+- `KivoServer/internal/hermes/client.go`: Menyertakan potongan body respons saat HTTP status upstream LLM bukan 200 untuk visibilitas error provider.
+- `KivoServer/run.sh`: Menambahkan fallback `GOCACHE` jika `/tmp/kivo-go-cache` tidak dapat ditulisi.
+- 9Router combo `kivo`: Mengonfigurasi prioritas model Kiro `["kr/deepseek-3.2", "kr/auto", "kr/qwen3-coder-next"]` dengan failover `["gemini/gemini-3.8-flash", "gemini/gemini-3.7-flash"]`.
 - Database: Membersihkan dummy nama `Cash` dan `Lanjut`, memulihkan nama asli `Anlisty` untuk `+6289516122795`, serta mereset status percakapan dari `HANDOFF` ke `COLLECTING`.
 
 **Validation**
@@ -1760,9 +1760,9 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- `pesenhub_app/lib/queue/queue_view.dart`: Menangkap `ApiFailure` pada pemindahan status order dan pencatatan pembayaran untuk menampilkan `presentationMessage` server (misal: "Pesanan wajib dibayar lunas sebelum diselesaikan") menggantikan pesan generik.
-- `pesenhub_app/lib/data/remote/queue_realtime_coordinator.dart`: Menyimpan status pembayaran sebelumnya sebelum update optimistik, dan melakukan rollback status pada `queueController` dan `localQueue` jika `recordCashPayment` gagal non-transient.
-- `pesenhub_app/lib/data/remote/pesenhub_api_client.dart`: Memetakan parameter `order` (`desc` -> `-created_at`, `asc` -> `created_at`) pada query endpoint `/orders`.
+- `KivoApp/lib/queue/queue_view.dart`: Menangkap `ApiFailure` pada pemindahan status order dan pencatatan pembayaran untuk menampilkan `presentationMessage` server (misal: "Pesanan wajib dibayar lunas sebelum diselesaikan") menggantikan pesan generik.
+- `KivoApp/lib/data/remote/queue_realtime_coordinator.dart`: Menyimpan status pembayaran sebelumnya sebelum update optimistik, dan melakukan rollback status pada `queueController` dan `localQueue` jika `recordCashPayment` gagal non-transient.
+- `KivoApp/lib/data/remote/kivo_api_client.dart`: Memetakan parameter `order` (`desc` -> `-created_at`, `asc` -> `created_at`) pada query endpoint `/orders`.
 
 **Validation**
 
@@ -1778,22 +1778,22 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- `pesenhub_be/internal/hermes/cs_intents.go`: Menambahkan deteksi intent pembatalan pesanan (`DetectOrderCancellationRequest`), konfirmasi afirmatif (`DetectCancelConfirmationAffirmative`), dan penolakan/batal cancel (`DetectCancelConfirmationNegative`).
-- `pesenhub_be/internal/hermes/service.go`: Menambahkan `OrderTransitioner` interface dan alur 2 tahap pembatalan pesanan aktif (`PENDING` / `ACCEPTED`) ke status `CANCELLED`. Menolak pembatalan customer jika pesanan sudah diproses di dapur (`PREPARING` / `READY_FOR_PICKUP` / `COMPLETED`).
-- `pesenhub_be/internal/notification/model.go` & `template.go` & `service.go`: Menambahkan template notifikasi WhatsApp untuk `CANCELLED` dan `REJECTED`.
-- `pesenhub_be/internal/order/notification_dispatcher.go`: Menambahkan dispatch notifikasi otomatis ke WhatsApp saat kasir menolak (`REJECTED`) atau membatalkan (`CANCELLED`) pesanan dari POS.
-- `pesenhub_app/lib/queue/queue_view.dart`: Menambahkan dialog konfirmasi pengaman sebelum membatalkan/menolak pesanan, serta pemetaan label status antrean untuk `REJECTED` (Ditolak) dan `CANCELLED` (Dibatalkan).
-- `pesenhub_app/lib/order/order_detail_view.dart`: Menambahkan dialog konfirmasi pengaman pada aksi destruktif sekunder (Tolak / Batalkan Pesanan).
+- `KivoServer/internal/hermes/cs_intents.go`: Menambahkan deteksi intent pembatalan pesanan (`DetectOrderCancellationRequest`), konfirmasi afirmatif (`DetectCancelConfirmationAffirmative`), dan penolakan/batal cancel (`DetectCancelConfirmationNegative`).
+- `KivoServer/internal/hermes/service.go`: Menambahkan `OrderTransitioner` interface dan alur 2 tahap pembatalan pesanan aktif (`PENDING` / `ACCEPTED`) ke status `CANCELLED`. Menolak pembatalan customer jika pesanan sudah diproses di dapur (`PREPARING` / `READY_FOR_PICKUP` / `COMPLETED`).
+- `KivoServer/internal/notification/model.go` & `template.go` & `service.go`: Menambahkan template notifikasi WhatsApp untuk `CANCELLED` dan `REJECTED`.
+- `KivoServer/internal/order/notification_dispatcher.go`: Menambahkan dispatch notifikasi otomatis ke WhatsApp saat kasir menolak (`REJECTED`) atau membatalkan (`CANCELLED`) pesanan dari POS.
+- `KivoApp/lib/queue/queue_view.dart`: Menambahkan dialog konfirmasi pengaman sebelum membatalkan/menolak pesanan, serta pemetaan label status antrean untuk `REJECTED` (Ditolak) dan `CANCELLED` (Dibatalkan).
+- `KivoApp/lib/order/order_detail_view.dart`: Menambahkan dialog konfirmasi pengaman pada aksi destruktif sekunder (Tolak / Batalkan Pesanan).
 
 **Validation**
 
-- Backend `pesenhub_be/run.sh check`: All modules verified, [OK].
+- Backend `KivoServer/run.sh check`: All modules verified, [OK].
 - Backend `go test -v ./internal/hermes/... ./internal/notification/... ./internal/order/...`: PASS.
 - Mobile `flutter analyze`: No issues found!
 - Mobile `dart format --output=none --set-exit-if-changed .`: 176 files clean.
 - Mobile `flutter test`: 347 tests passed (0 failures).
-- Build Web POS: `flutter build web --release --base-href /app/ --dart-define-from-file=config.json` -> Berhasil di-deploy ke `pesenhub_be/web/app/`.
-- Build Android APK: `flutter build apk --release --dart-define-from-file=config.json` -> Berhasil di-build ke `pesenhub_be/web/downloads/pesenhub-pos.apk` (65.4 MB).
+- Build Web POS: `flutter build web --release --base-href /app/ --dart-define-from-file=config.json` -> Berhasil di-deploy ke `KivoServer/web/app/`.
+- Build Android APK: `flutter build apk --release --dart-define-from-file=config.json` -> Berhasil di-build ke `KivoServer/web/downloads/kivo-pos.apk` (65.4 MB).
 
 ### 2 November 2026 — Hermes Confirmation Intent & Anti-Loop Response (Issue #212)
 
@@ -1803,16 +1803,16 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- `pesenhub_be/internal/hermes/confirmation.go`: Menambahkan kata konfirmasi baku bahasa Indonesia (`konfirmasi`, `konfirm`, `buatkan`, `bikinkan`, `langsung buatkan`, `proses sekarang`, dll.) ke `exactConfirms`, `strings.Contains`, dan pengecekan kata pertama (`first`). Menambahkan frasa penolakan/batal (`tidak`, `nggak`, `ngga`, `gak`, `tidak usah`, `gak usah`, `jangan`) ke `cancelPhrases`.
-- `pesenhub_be/internal/hermes/cs_intents.go`: Menambahkan pola regex untuk deteksi pertanyaan status draf (`bukannya udah ya`, `cek`, `cek dong`, `sudah diproses belum`).
-- `pesenhub_be/internal/hermes/service.go`: Mengintegrasikan `DetectGreetingInquiry` dan `DetectOrderStatusInquiry` pada status `READY_FOR_CONFIRMATION` dengan fungsi `formatDraftStatusMessage` yang merinci isi draf pesanan dan memberikan instruksi aksi yang jelas (`YA/KONFIRMASI` atau `BATAL`), serta memperjelas pesan fallback jika input pengguna ambigu.
-- `pesenhub_be/internal/hermes/confirmation_test.go` & `service_confirmation_test.go`: Menambahkan pengujian komprehensif untuk pengenalan kata konfirmasi, penolakan, pertanyaan status, dan pembuatan order sukses.
+- `KivoServer/internal/hermes/confirmation.go`: Menambahkan kata konfirmasi baku bahasa Indonesia (`konfirmasi`, `konfirm`, `buatkan`, `bikinkan`, `langsung buatkan`, `proses sekarang`, dll.) ke `exactConfirms`, `strings.Contains`, dan pengecekan kata pertama (`first`). Menambahkan frasa penolakan/batal (`tidak`, `nggak`, `ngga`, `gak`, `tidak usah`, `gak usah`, `jangan`) ke `cancelPhrases`.
+- `KivoServer/internal/hermes/cs_intents.go`: Menambahkan pola regex untuk deteksi pertanyaan status draf (`bukannya udah ya`, `cek`, `cek dong`, `sudah diproses belum`).
+- `KivoServer/internal/hermes/service.go`: Mengintegrasikan `DetectGreetingInquiry` dan `DetectOrderStatusInquiry` pada status `READY_FOR_CONFIRMATION` dengan fungsi `formatDraftStatusMessage` yang merinci isi draf pesanan dan memberikan instruksi aksi yang jelas (`YA/KONFIRMASI` atau `BATAL`), serta memperjelas pesan fallback jika input pengguna ambigu.
+- `KivoServer/internal/hermes/confirmation_test.go` & `service_confirmation_test.go`: Menambahkan pengujian komprehensif untuk pengenalan kata konfirmasi, penolakan, pertanyaan status, dan pembuatan order sukses.
 
 **Validation**
 
-- Backend `pesenhub_be/run.sh check`: All modules verified, [OK].
+- Backend `KivoServer/run.sh check`: All modules verified, [OK].
 - Backend `go test -v ./internal/hermes/...`: 100% PASS.
-- Docker build & container restart: Image `pesenhub-api:dev` diperbarui dan container `pesenhub-api-1` live & healthy.
+- Docker build & container restart: Image `kivo-api:dev` diperbarui dan container `kivo-api-1` live & healthy.
 
 ### 2 November 2026 — Pemesanan Langsung Tanpa 'YA', Pembatalan 2-Tahap 'BATAL', dan Notifikasi WhatsApp Kasir (Issue #214)
 
@@ -1824,18 +1824,18 @@ Tambahkan sesi terbaru di bagian paling atas agar kondisi terkini mudah ditemuka
 
 **Changed**
 
-- `pesenhub_be/internal/order/notification_dispatcher.go`: Menghapus supresi notifikasi `ACCEPTED` untuk pesanan WhatsApp sehingga notifikasi WhatsApp langsung terkirim ke pelanggan saat pesanan diterima oleh kasir di POS.
-- `pesenhub_be/internal/order/notification_dispatcher_test.go`: Menyesuaikan unit test `TestNotificationDispatcher_AcceptedTransition_WhatsAppDispatched` untuk memvalidasi pengiriman notifikasi WhatsApp `ACCEPTED`.
-- `pesenhub_be/internal/hermes/confirmation.go`: Menambahkan panduan pembatalan `_Ketik *BATAL* jika ingin membatalkan pesanan._` pada pesan konfirmasi order sukses.
-- `pesenhub_be/internal/hermes/service.go`: Menambahkan helper `executeOrderCreation` untuk pembuatan order langsung, memanggilnya pada Turn 1 setelah ekstraksi berhasil (selama nama pelanggan tersedia), saat penambahan menu selesai, atau saat penggantian menu terselesaikan. Menambahkan `isOrderAcknowledgment` dan pengecekan di status `ConversationCompleted` agar respons santai/terima kasih pelanggan tidak memicu duplikasi order.
-- `pesenhub_be/internal/hermes/service_confirmation_test.go`: Menambahkan pengujian `TestService_ProcessTurn_DirectOrderPlacement_AndCancelByBatal` yang memvalidasi pembuatan order langsung tanpa ketik "YA" dan proses pembatalan 2 tahap dengan keyword "BATAL".
+- `KivoServer/internal/order/notification_dispatcher.go`: Menghapus supresi notifikasi `ACCEPTED` untuk pesanan WhatsApp sehingga notifikasi WhatsApp langsung terkirim ke pelanggan saat pesanan diterima oleh kasir di POS.
+- `KivoServer/internal/order/notification_dispatcher_test.go`: Menyesuaikan unit test `TestNotificationDispatcher_AcceptedTransition_WhatsAppDispatched` untuk memvalidasi pengiriman notifikasi WhatsApp `ACCEPTED`.
+- `KivoServer/internal/hermes/confirmation.go`: Menambahkan panduan pembatalan `_Ketik *BATAL* jika ingin membatalkan pesanan._` pada pesan konfirmasi order sukses.
+- `KivoServer/internal/hermes/service.go`: Menambahkan helper `executeOrderCreation` untuk pembuatan order langsung, memanggilnya pada Turn 1 setelah ekstraksi berhasil (selama nama pelanggan tersedia), saat penambahan menu selesai, atau saat penggantian menu terselesaikan. Menambahkan `isOrderAcknowledgment` dan pengecekan di status `ConversationCompleted` agar respons santai/terima kasih pelanggan tidak memicu duplikasi order.
+- `KivoServer/internal/hermes/service_confirmation_test.go`: Menambahkan pengujian `TestService_ProcessTurn_DirectOrderPlacement_AndCancelByBatal` yang memvalidasi pembuatan order langsung tanpa ketik "YA" dan proses pembatalan 2 tahap dengan keyword "BATAL".
 
 **Validation**
 
-- Backend `pesenhub_be/run.sh check`: All modules verified, [OK].
+- Backend `KivoServer/run.sh check`: All modules verified, [OK].
 - Backend `go test -v ./internal/hermes/... ./internal/order/... ./internal/notification/...`: 100% PASS.
 - Frontend `flutter analyze`: No issues found!
-- Docker build & container restart: Image `pesenhub-api:dev` diperbarui dan container `pesenhub-api-1` live & healthy.
+- Docker build & container restart: Image `kivo-api:dev` diperbarui dan container `kivo-api-1` live & healthy.
 
 
 

@@ -1,10 +1,10 @@
 # Product Requirement Document (PRD)
 
-## PesenHub — Outlet Order Management System (OMS)
+## Kivo.KasirPos — Outlet Order Management System (OMS)
 
 | Field | Value |
 | --- | --- |
-| Product | PesenHub |
+| Product | Kivo.KasirPos |
 | Version | 1.0 |
 | Status | Draft for Implementation |
 | MVP target | 1 month |
@@ -16,7 +16,7 @@
 
 > **Phase 0 baseline:** keputusan outlet, perangkat, fulfillment, pembayaran, local database, gateway WhatsApp, dan status canonical pada [`docs/PHASE_0_PRODUCT_DECISIONS.md`](docs/PHASE_0_PRODUCT_DECISIONS.md) berlaku setelah PR #79 di-merge. WAHA yang dipilih saat Phase 0 digantikan GOWA melalui Issue #118. Roadmap eksekusi mengikuti Epic #1 dan Phase Issue #2–#8; perubahan requirement tetap memerlukan persetujuan Owner.
 
-PesenHub adalah sistem pemesanan terpusat untuk menggantikan pencatatan manual berbasis buku pada outlet martabak telur dan terang bulan. Sistem menyatukan pesanan dari kasir, WhatsApp, dan Web Customer ke dalam satu antrean, membantu kasir yang juga menangani produksi martabak dan loyang terang bulan, menerima pembayaran digital melalui Midtrans, dan memberi informasi otomatis kepada pelanggan ketika pesanan sudah selesai.
+Kivo.KasirPos adalah sistem pemesanan terpusat untuk menggantikan pencatatan manual berbasis buku pada outlet martabak telur dan terang bulan. Sistem menyatukan pesanan dari kasir, WhatsApp, dan Web Customer ke dalam satu antrean, membantu kasir yang juga menangani produksi martabak dan loyang terang bulan, menerima pembayaran digital melalui Midtrans, dan memberi informasi otomatis kepada pelanggan ketika pesanan sudah selesai.
 
 Komponen utama sistem:
 
@@ -120,24 +120,24 @@ flowchart TD
 
 ### 5.2 Struktur Repository MVP
 
-PesenHub menggunakan satu PRD utama di root agar seluruh komponen mengikuti aturan bisnis yang sama. Struktur awal yang direkomendasikan:
+Kivo.KasirPos menggunakan satu PRD utama di root agar seluruh komponen mengikuti aturan bisnis yang sama. Struktur awal yang direkomendasikan:
 
 ```text
-pesenhub/
+kivo/
 ├── PRD.md
 ├── MEMORY.md
-├── pesenhub_be/
+├── KivoServer/
 │   ├── README.md
 │   ├── cmd/
 │   ├── internal/
 │   ├── migrations/
 │   └── web/
-└── pesenhub_app/
+└── KivoApp/
     └── README.md
 ```
 
-- `pesenhub_be/` berisi API Golang, integrasi GOWA–Hermes–Midtrans, database migration, dan Web Customer sederhana.
-- `pesenhub_app/` berisi aplikasi Flutter POS/KDS dan penyimpanan lokal.
+- `KivoServer/` berisi API Golang, integrasi GOWA–Hermes–Midtrans, database migration, dan Web Customer sederhana.
+- `KivoApp/` berisi aplikasi Flutter POS/KDS dan penyimpanan lokal.
 - `PRD.md` menjelaskan kebutuhan produk lintas komponen.
 - `README.md` di tiap folder menjelaskan setup, struktur teknis, environment, command, dan pengujian komponen tersebut.
 - PRD terpisah baru diperlukan jika Web Customer atau Mobile berkembang menjadi produk mandiri dengan pengguna dan roadmap berbeda.
@@ -146,7 +146,7 @@ pesenhub/
 
 ### 6.1 Pesanan Web Customer
 
-1. Pelanggan membuka tautan PesenHub milik outlet.
+1. Pelanggan membuka tautan Kivo.KasirPos milik outlet.
 2. Pelanggan memasukkan nama dan nomor HP tanpa membuat akun.
 3. Backend menormalisasi nomor HP dan menghubungkan pelanggan dengan riwayat yang sudah ada jika cocok.
 4. Pelanggan memilih menu, jumlah, level pedas, topping, serta menambahkan catatan.
@@ -393,7 +393,7 @@ GitHub Issue dan milestone adalah sumber kebenaran status eksekusi. Estimasi har
 **Deliverables:**
 
 - Audit blocker dan keputusan bisnis minimum disetujui.
-- Struktur repository dengan `pesenhub_be/`, `pesenhub_app/`, root `PRD.md`, dan root `MEMORY.md`.
+- Struktur repository dengan `KivoServer/`, `KivoApp/`, root `PRD.md`, dan root `MEMORY.md`.
 - Branch protection, CODEOWNERS, environment/secret matrix, CI, lint, dan testing dasar untuk kedua komponen.
 - Kontrak API awal dan migration database.
 - Roadmap GitHub Phase 0–3 beserta dependency dan ownership nyata.

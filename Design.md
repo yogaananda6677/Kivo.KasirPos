@@ -1,4 +1,4 @@
-# Stitch Design Prompt — PesenHub Martabak & Terang Bulan
+# Stitch Design Prompt — Kivo.KasirPos Martabak & Terang Bulan
 
 Copy the complete prompt below into Google Stitch.
 
@@ -6,43 +6,54 @@ Copy the complete prompt below into Google Stitch.
 
 ## Prompt
 
-Design a polished, high-fidelity, responsive point-of-sale and kitchen management application named **PesenHub** for an Indonesian **martabak telur and terang bulan** outlet. This is a redesign of an existing nasi goreng application. Preserve the operational structure and workflows, but replace every nasi goreng-specific visual, product, category, modifier, note, illustration, and piece of copy with content appropriate for martabak and terang bulan.
+Design a polished, high-fidelity, responsive point-of-sale and kitchen management application named **Kivo.KasirPos** for an Indonesian **martabak telur and terang bulan** outlet. This is a redesign of an existing nasi goreng application. Preserve the operational structure and workflows, but replace every nasi goreng-specific visual, product, category, modifier, note, illustration, and piece of copy with content appropriate for martabak and terang bulan.
 
 Create a cohesive multi-screen product, not a marketing website. The application is used by cashiers and kitchen staff during busy evening service. It must feel fast, warm, appetizing, practical, and easy to scan with greasy or busy hands. All interface copy must be in natural Indonesian. Use Indonesian Rupiah formatting such as `Rp28.000`.
 
 ### Product identity
 
-- Platform brand: **PesenHub**.
+- Platform brand: **Kivo.KasirPos**.
 - Outlet name displayed in the header: **Martabak & Terang Bulan Pusat**.
 - Product character: warm night-stall atmosphere, freshly baked batter, melted butter, chocolate, cheese, and savory martabak telur.
 - Brand personality: friendly, confident, local, modern, dependable, and not overly luxurious.
-- Use a simple brand mark inspired by a folded martabak slice inside a rounded square. Do not use a rice bowl, wok, noodles, fried rice, chef mascot, or generic restaurant logo.
+- Use the official **Kivo** brand assets: the blue POS terminal icon (`design/assets/kivo_icon.png` / `KivoApp/assets/images/kivo_icon.png`) and the **Kivo** wordmark (`design/assets/kivo_wordmark.png` / `KivoApp/assets/images/kivo_wordmark.png`). Do not use the old folded-martabak, rice bowl, wok, noodles, or generic restaurant logo.
 - Do not display any nasi goreng, mie goreng, kwetiau, rice, or fried-rice-related content anywhere.
 
 ### Visual direction
 
-Use a warm food-oriented visual system:
+Use a clean, modern, high-trust POS visual system inspired by `design/assets/design_reference.jpg` (used as a directional concept reference, adapted to Kivo.KasirPos operational workflows):
 
-- Primary / cocoa brown: `#7A321F`.
-- Primary dark / toasted crust: `#4B2118`.
-- Primary soft: `#F7E8DF`.
-- Secondary / butter gold: `#F2A72B`.
-- Secondary soft: `#FFF1D2`.
-- Accent / pandan green: `#2F7D4A`.
-- Background / warm cream: `#FFF8EE`.
+- Primary / Kivo Electric Blue: `#0B5CFF` (gradient accent `#1366FF` → `#0B5CFF`).
+- Primary dark / Brand Navy: `#051336`.
+- Primary soft / Ice Blue: `#EEF4FF` (and `#F3F6FA` for search/input fields).
+- Secondary / Sky Accent: `#3B82F6`.
+- Success / Positive trend & ready: `#16A34A` (soft `#DCFCE7`).
+- Warning / Pending: `#F59E0B` (soft `#FEF3C7`).
+- Background / Cool Off-White: `#F6F8FC`.
 - Surface: `#FFFFFF`.
-- Surface secondary: `#FFFCF7`.
-- Border: `#E9DDD3`.
-- Main text: `#2B1B16`.
-- Secondary text: `#75645D`.
-- Error / overdue: `#C63D32`.
-- Information / in production: `#316FC3`.
+- Surface secondary: `#F9FBFF`.
+- Border: `#E2E8F0`.
+- Main text: `#0F172A`.
+- Secondary text: `#64748B`.
+- Error / destructive / overdue: `#EF4444`.
+- Information / in production: `#0B5CFF`.
 
-Use **Plus Jakarta Sans** or a visually similar rounded humanist sans-serif. Use strong, compact headings and highly legible body text. Prices and order numbers should be bold and easy to scan.
+Use **Plus Jakarta Sans** (or Inter) with strong, compact headings and highly legible tabular/bold prices (`Rp15.000`, `Rp1.250.000`).
 
-Use clean white cards on a warm cream background, thin borders, subtle shadows, and 12–16 px corner radii. Use warm editorial food photography for menu cards: close-up martabak cut into pieces, visible layers, melted cheese, chocolate sprinkles, peanuts, butter sheen, and savory egg filling. Photography should look realistic and appetizing, not like emoji, clip art, or glossy fast-food advertising. Keep photography consistent in lighting and crop.
+Use crisp white cards on a cool off-white background (`#F6F8FC`), subtle borders, soft elevation shadows, and 12–16 px corner radii. Keep product thumbnails clean, bright, and consistent in square/rounded frames. Reserve pill badges for statuses, stock counts (`Stok: 50`), trend indicators (`↑ 12%`), and filters.
 
-Avoid excessive gradients, glassmorphism, neon colors, oversized decorative illustrations, cramped cards, and tiny text. Do not make every element pill-shaped. Reserve pills for statuses, filters, and small tags.
+### Design Concept Reference (`design/assets/design_reference.jpg`)
+
+The visual concept in `design/assets/design_reference.jpg` serves as the primary UI/UX direction (not a rigid 1:1 lock, preserving all Kivo.KasirPos OMS/KDS features):
+
+- **Splash**: Centered Kivo POS icon (`kivo_icon.png`), **Kivo** wordmark (`kivo_wordmark.png`), and tagline *"Business, made simple."* on a clean white/ice-blue canvas with subtle soft-blue corner shapes.
+- **Beranda (Home)**: Greeting + outlet switcher (`Toko Kita ⌄`) and notification bell with red dot; hero blue gradient KPI card (*Total Penjualan Hari Ini* + `%` trend); 2×2 quick-action grid (*Transaksi/Kasir*, *Produk/Menu*, *Laporan*, *Pengaturan*); and *Aktivitas Terbaru* list.
+- **Kasir (POS)**: Search bar (`Cari produk...`), multi-column product grid with image + name + bold price, and a sticky bottom *Keranjang* sheet with `- qty +` steppers, *Hapus Semua*, total summary, and prominent blue `Bayar >` CTA.
+- **Laporan Penjualan**: Date range filter pill (`7 Hari Terakhir ⌄`), rounded blue bar chart card, and summary metric cards (*Total Penjualan*, *Jumlah Transaksi*) with trend indicators.
+- **Kelola Produk (Menu)**: Search bar, `+` add action, and clean item rows with thumbnail, price, soft-blue stock/availability pill, and `⋮` menu.
+- **Drawer / Pengaturan**: Blue header block showing Kivo icon, outlet name, and role (`Owner` / `Kasir`), followed by clean settings rows (*Sinkronisasi*, *Backup & Restore*, *Pengaturan Toko*, *Notifikasi*, *Tentang Kivo*) and red *Keluar* action.
+
+Avoid heavy dark themes, neon colors, cluttered tables, or cramped tap targets.
 
 ### Accessibility and ergonomics
 
@@ -62,7 +73,7 @@ Create designs for these viewports:
 2. Tablet landscape: **1024 × 768**.
 3. Desktop operational view: **1440 × 900**.
 
-Desktop and tablet use a dark cocoa left navigation rail with the folded-martabak brand mark at the top. Navigation items are:
+Desktop and tablet use a brand-navy (`#051336`) or clean white left navigation rail with the Kivo brand mark (`kivo_icon.png` / `kivo_wordmark.png`) at the top. Navigation items are:
 
 - Beranda
 - Kasir
@@ -71,7 +82,7 @@ Desktop and tablet use a dark cocoa left navigation rail with the folded-martaba
 - Menu
 - Pengaturan
 
-The active navigation item has a cream or white surface and cocoa text. Show a small red number badge on Antrean when new orders exist.
+The active navigation item has an ice-blue (`#EEF4FF`) or white surface and Kivo Electric Blue (`#0B5CFF`) text/icon. Show a small red number badge on Antrean when new orders exist.
 
 Mobile uses a sticky bottom navigation with five items:
 

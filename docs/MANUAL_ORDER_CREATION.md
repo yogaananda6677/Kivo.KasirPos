@@ -9,9 +9,9 @@ Harga, ketersediaan, aturan min/max modifier, nama, SKU, dan delta modifier diba
 Validasi lokal:
 
 ```bash
-cd pesenhub_be
+cd KivoServer
 ./run.sh check
 ./scripts/test-migrations.sh
 ./scripts/test-orders.sh
-GOCACHE=/tmp/pesenhub-race-cache go test -race ./...
+GOCACHE=/tmp/kivo-race-cache go test -race ./...
 ```

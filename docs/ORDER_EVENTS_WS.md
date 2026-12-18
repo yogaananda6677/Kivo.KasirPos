@@ -1,6 +1,6 @@
 # WebSocket Order Events, Heartbeat, and Recovery Specification
 
-PesenHub mendistribusikan pembaruan status order secara real-time ke aplikasi POS Kasir dan Kitchen Display System (KDS) menggunakan WebSocket di jalur `GET /api/v1/ws/orders` yang dipadukan dengan REST snapshot recovery (`GET /api/v1/orders/queue`).
+Kivo.KasirPos mendistribusikan pembaruan status order secara real-time ke aplikasi POS Kasir dan Kitchen Display System (KDS) menggunakan WebSocket di jalur `GET /api/v1/ws/orders` yang dipadukan dengan REST snapshot recovery (`GET /api/v1/orders/queue`).
 
 ---
 

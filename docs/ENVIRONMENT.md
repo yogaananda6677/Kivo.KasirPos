@@ -8,17 +8,17 @@ Dokumen ini adalah sumber operasional lintas komponen untuk Issue #12. Nilai sec
 | --- | --- | --- |
 | Git dan GitHub CLI | Versi yang masih didukung | Workflow Issue, branch, PR, dan review |
 | Docker Engine + Compose | Compose plugin | Menjalankan API, MySQL, dan GOWA |
-| Go | Mengikuti `pesenhub_be/go.mod` | Test, vet, format, dan development Backend |
+| Go | Mengikuti `KivoServer/go.mod` | Test, vet, format, dan development Backend |
 | Flutter | `3.44.4` stable | Build/test aplikasi kasir dan KDS |
 | Dart | Mengikuti Flutter; constraint project `^3.12.2` | Analyze, format, dan test |
 | Java | Temurin 17 pada CI | Build Android |
 
-Versi image Backend yang tervalidasi tercatat pada `pesenhub_be/REQUIREMENTS.md`. Jangan meng-upgrade tool/image sebagai bagian setup tanpa Issue dan PR terpisah.
+Versi image Backend yang tervalidasi tercatat pada `KivoServer/REQUIREMENTS.md`. Jangan meng-upgrade tool/image sebagai bagian setup tanpa Issue dan PR terpisah.
 
 ## Setup Backend
 
 ```bash
-cd pesenhub_be
+cd KivoServer
 ./run.sh setup
 ./run.sh dev
 ./run.sh status
@@ -38,7 +38,7 @@ Expected result development:
 ## Setup Mobile
 
 ```bash
-cd pesenhub_app
+cd KivoApp
 flutter pub get
 dart format --output=none --set-exit-if-changed .
 flutter analyze
@@ -46,7 +46,7 @@ flutter test
 flutter build apk --debug
 ```
 
-Untuk koneksi backend, salin `pesenhub_app/config/runtime.example.json` menjadi
+Untuk koneksi backend, salin `KivoApp/config/runtime.example.json` menjadi
 `runtime.local.json`, isi endpoint/token development, lalu gunakan
 `flutter run --dart-define-from-file=config/runtime.local.json`. File lokal ini
 di-ignore. Detail keamanan dan recovery ada di
@@ -56,7 +56,7 @@ APK development tidak memerlukan production keystore. `android/local.properties`
 
 ## Backend Environment Matrix
 
-Semua nama berikut berasal dari `pesenhub_be/.env.example`, config Go, atau Docker Compose. Kolom source menjelaskan tempat nilai diperoleh—bukan nilai aktualnya.
+Semua nama berikut berasal dari `KivoServer/.env.example`, config Go, atau Docker Compose. Kolom source menjelaskan tempat nilai diperoleh—bukan nilai aktualnya.
 
 | Variable | Kategori | Scope | Source/provision | Owner | Rotasi |
 | --- | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Semua nama berikut berasal dari `pesenhub_be/.env.example`, config Go, atau Dock
 | `GOWA_DEVICE_ID` | Sensitive identifier | API/GOWA | Device development yang disetujui | WhatsApp Owner | Saat device diganti/revoked |
 | `GOWA_REQUEST_TIMEOUT` | Public config | API | `.env.example` / deployment config | Backend Owner | Berdasarkan latency evidence |
 | `GOWA_WEBHOOK_SECRET` | Secret | API/GOWA webhook | Generator + secret store | WhatsApp/DevOps Owner | Berkala dan setelah suspected exposure |
-`DATABASE_HOST=mysql`, `DATABASE_PORT=3306`, dan `GOWA_BASE_URL=http://gowa:3000` adalah alamat antar-container development. Nilai host-side berbeda bila API dijalankan langsung; ikuti `pesenhub_be/REQUIREMENTS.md` dan jangan mengubah default repository hanya karena port lokal bentrok.
+`DATABASE_HOST=mysql`, `DATABASE_PORT=3306`, dan `GOWA_BASE_URL=http://gowa:3000` adalah alamat antar-container development. Nilai host-side berbeda bila API dijalankan langsung; ikuti `KivoServer/REQUIREMENTS.md` dan jangan mengubah default repository hanya karena port lokal bentrok.
 
 ## CI/CD dan Future Secret Matrix
 
@@ -113,8 +113,8 @@ Jangan membuat nama environment variable Midtrans/Hermes seolah sudah menjadi ko
 
 ```bash
 git ls-files | rg '(^|/)(\.env$|local\.properties$|.*\.jks$|.*\.keystore$)'
-cd pesenhub_be && docker compose config --quiet
-cd ../pesenhub_app && flutter analyze && flutter test
+cd KivoServer && docker compose config --quiet
+cd ../KivoApp && flutter analyze && flutter test
 ```
 
 Expected result command pertama adalah tidak ada secret file tracked. `.env.example` memang boleh tracked karena hanya berisi placeholder development dan tetap harus diperiksa sebelum perubahan.

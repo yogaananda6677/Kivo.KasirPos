@@ -1,7 +1,7 @@
 # Conflict Handling & Duplicate Prevention Architecture
 
 ## 1. Overview
-In a multi-device POS and KDS system with offline operation and unpredictable network connectivity, data conflicts and duplicate events are expected scenarios. This document formalizes the conflict classification matrix, deduplication strategies, server-wins invariants, and audit logging rules implemented in PesenHub Flutter application to satisfy **Issue #34**.
+In a multi-device POS and KDS system with offline operation and unpredictable network connectivity, data conflicts and duplicate events are expected scenarios. This document formalizes the conflict classification matrix, deduplication strategies, server-wins invariants, and audit logging rules implemented in Kivo.KasirPos Flutter application to satisfy **Issue #34**.
 
 ---
 

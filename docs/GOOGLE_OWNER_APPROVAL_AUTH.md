@@ -1,7 +1,7 @@
 # Google Owner Login dan Approval
 
 Dokumen ini mencatat implementasi Issue #139 dan menggantikan asumsi login
-username/password pada Issue #130. PesenHub tetap satu outlet. `OWNER` adalah
+username/password pada Issue #130. Kivo.KasirPos tetap satu outlet. `OWNER` adalah
 pengguna aplikasi operasional, sedangkan `SUPERADMIN` adalah control-plane web
 yang dibangun terpisah pada Issue #140.
 
@@ -48,7 +48,7 @@ ada untuk kompatibilitas integrasi internal dan tidak boleh masuk artifact mobil
 ## Konfigurasi
 
 - Backend: `GOOGLE_OAUTH_CLIENT_ID`, `APP_SESSION_SECRET`, `APP_SESSION_TTL`.
-- Mobile: `PESENHUB_API_BASE_URL`, `PESENHUB_GOOGLE_SERVER_CLIENT_ID`.
+- Mobile: `KIVO_API_BASE_URL`, `KIVO_GOOGLE_SERVER_CLIENT_ID`.
 - Android/iOS tetap harus didaftarkan pada Google Cloud/Firebase menggunakan
   package/bundle identifier dan signing certificate yang benar.
 

@@ -17,7 +17,7 @@ Permission hanya diminta setelah pengguna menekan tombol lonceng. Notification l
 ## Verifikasi
 
 ```bash
-cd pesenhub_app
+cd KivoApp
 dart format --output=none --set-exit-if-changed .
 flutter analyze
 flutter test

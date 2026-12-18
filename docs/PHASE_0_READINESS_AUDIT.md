@@ -14,8 +14,8 @@ Fondasi monorepo dan workflow sudah tersedia, tetapi Phase 0 belum dapat ditutup
 | Remote | `origin` mengarah ke `https://github.com/yogaananda6677/pesanhub.git` | PASS | Tidak ada |
 | Default branch | GitHub dan lokal menggunakan `main` | PASS | Lindungi melalui #10 |
 | Riwayat lokal | `main` sama dengan `origin/main` pada `9346e81` sebelum branch #9 dibuat | PASS | Perubahan #9 masuk melalui PR |
-| Secret tracking | Hanya `pesenhub_be/.env.example` yang tracked; `.env` dan `android/local.properties` di-ignore | PASS | Lengkapi matriks secret melalui #12 |
-| Struktur komponen | `pesenhub_be/` dan `pesenhub_app/` berada dalam satu monorepo | PASS | Tidak ada |
+| Secret tracking | Hanya `KivoServer/.env.example` yang tracked; `.env` dan `android/local.properties` di-ignore | PASS | Lengkapi matriks secret melalui #12 |
+| Struktur komponen | `KivoServer/` dan `KivoApp/` berada dalam satu monorepo | PASS | Tidak ada |
 
 ## Evidence GitHub
 

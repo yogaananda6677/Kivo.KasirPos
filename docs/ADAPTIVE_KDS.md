@@ -1,6 +1,6 @@
 # Adaptive Kitchen Display System (KDS) (Issue #30)
 
-Dokumen arsitektur dan panduan teknis untuk **Issue #30: Implementasi KDS adaptif untuk tablet dan mobile** pada aplikasi POS/KDS PesenHub.
+Dokumen arsitektur dan panduan teknis untuk **Issue #30: Implementasi KDS adaptif untuk tablet dan mobile** pada aplikasi POS/KDS Kivo.KasirPos.
 
 ---
 
@@ -19,7 +19,7 @@ Di dapur outlet martabak & terang bulan yang sibuk, koki dan staf produksi membu
 ## 2. Arsitektur Komponen
 
 ```
-pesenhub_app/lib/kds/
+KivoApp/lib/kds/
 ├── controllers/
 │   └── kds_controller.dart        # Pengelolaan tiket dapur, filter status, pengurutan, lock aksi ganda
 ├── widgets/
@@ -79,7 +79,7 @@ Pengurutan tiket dapur dihitung secara deterministik oleh `KdsController.sortedO
 
 ## 7. Verifikasi Pengujian
 
-Pengujian otomatis komprehensif di [`test/kds_test.dart`](file:///home/yoga/Data/Kuliah/PTT_app/pesenhub_app/test/kds_test.dart):
+Pengujian otomatis komprehensif di [`test/kds_test.dart`](file:///home/yoga/Data/Kuliah/PTT_app/KivoApp/test/kds_test.dart):
 - `Criteria #1`: Pengujian layout mobile & tablet bebas RenderFlex overflow.
 - `Criteria #2`: Pengujian urutan deterministik (overdue first + FIFO).
 - `Criteria #3`: Pengujian visual minuman barista, catatan bungkus, dan level pedas.

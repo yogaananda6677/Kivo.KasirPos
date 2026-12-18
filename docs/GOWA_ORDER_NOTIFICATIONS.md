@@ -55,7 +55,7 @@ Order Domain Event (Committed Transaction)
 
 ### 3.1. CONFIRMATION (Pesanan Dibuat)
 ```
-🔔 *Konfirmasi Pesanan PesenHub*
+🔔 *Konfirmasi Pesanan Kivo.KasirPos*
 
 Halo *{{CustomerName}}*, pesanan Anda telah berhasil dibuat!
 
@@ -71,12 +71,12 @@ Halo *{{CustomerName}}*, pesanan Anda telah berhasil dibuat!
 Pantau status pesanan Anda melalui tautan berikut:
 {{TrackingURL}}
 
-Terima kasih telah memesan di PesenHub! 🙏
+Terima kasih telah memesan di Kivo.KasirPos! 🙏
 ```
 
 ### 3.2. ACCEPTED (Pesanan Diterima & Dimasak)
 ```
-🍳 *Pesanan Diterima — PesenHub*
+🍳 *Pesanan Diterima — Kivo.KasirPos*
 
 Halo *{{CustomerName}}*, pesanan Anda *{{OrderNumber}}* telah diterima oleh outlet dan sedang dipersiapkan di dapur.
 
@@ -88,12 +88,12 @@ Mohon ditunggu, kami akan memberi tahu jika pesanan sudah siap diambil.
 
 ### 3.3. COMPLETED (Pesanan Siap Diambil)
 ```
-✅ *Pesanan Siap Diambil — PesenHub*
+✅ *Pesanan Siap Diambil — Kivo.KasirPos*
 
 Halo *{{CustomerName}}*, pesanan Anda *{{OrderNumber}}* telah SELESAI dan siap diambil di outlet!
 Silakan tunjukkan nomor pesanan ini ke kasir saat pengambilan.
 
-Terima kasih telah memesan di PesenHub! 🙏
+Terima kasih telah memesan di Kivo.KasirPos! 🙏
 ```
 
 ---

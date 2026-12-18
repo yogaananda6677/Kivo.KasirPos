@@ -32,6 +32,6 @@ erDiagram
 `000002_create_core_domain` is additive and does not modify `000001`. The down migration drops only tables created by `000002` in reverse dependency order. Run the isolated MySQL 16 up/down/up contract with:
 
 ```bash
-cd pesenhub_be
+cd KivoServer
 ./scripts/test-migrations.sh
 ```

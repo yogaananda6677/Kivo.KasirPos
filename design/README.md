@@ -1,6 +1,6 @@
-# PesenHub Standalone Design Prototype
+# Kivo.KasirPos Standalone Design Prototype
 
-`index.html` adalah visual contract interaktif untuk redesign aplikasi PesenHub. File ini berisi HTML, CSS, JavaScript, dan ikon SVG secara inline sehingga tidak membutuhkan React, Next.js, package manager, build step, server, CDN, atau koneksi internet.
+`index.html` adalah visual contract interaktif untuk redesign aplikasi Kivo.KasirPos. File ini berisi HTML, CSS, JavaScript, dan ikon SVG secara inline sehingga tidak membutuhkan React, Next.js, package manager, build step, server, CDN, atau koneksi internet.
 
 ## Menjalankan
 

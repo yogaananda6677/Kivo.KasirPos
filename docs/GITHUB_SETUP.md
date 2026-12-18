@@ -1,4 +1,4 @@
-# Setup GitHub untuk Monorepo PesenHub
+# Setup GitHub untuk Monorepo Kivo.KasirPos
 
 Repository aktif berada di `https://github.com/yogaananda6677/pesanhub` dengan default branch `main`. Branch protection diterapkan pada 3 September 2026 melalui Issue #10. Perubahan aturan berikutnya wajib melalui Issue dan persetujuan Owner.
 

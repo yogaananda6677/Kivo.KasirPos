@@ -1,6 +1,6 @@
 # Runtime Offline-First dan Background Synchronization (#33, #131)
 
-Dokumentasi arsitektur penyimpanan mutasi lokal (*durable outbox pattern*), siklus hidup sinkronisasi latar belakang (*background synchronization*), strategi *exponential backoff*, serta pencegahan duplikasi (*idempotency & local-to-server ID mapping*) pada aplikasi kasir POS dan KDS Flutter PesenHub.
+Dokumentasi arsitektur penyimpanan mutasi lokal (*durable outbox pattern*), siklus hidup sinkronisasi latar belakang (*background synchronization*), strategi *exponential backoff*, serta pencegahan duplikasi (*idempotency & local-to-server ID mapping*) pada aplikasi kasir POS dan KDS Flutter Kivo.KasirPos.
 
 ---
 

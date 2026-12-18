@@ -1,6 +1,6 @@
 # Order Queries, Filtering, and Queue Read Models
 
-PesenHub menyediakan model baca tunggal (unified read model) untuk seluruh pesanan yang berasal dari tiga kanal: `CASHIER_MANUAL`, `CUSTOMER_WEB`, dan `WHATSAPP`.
+Kivo.KasirPos menyediakan model baca tunggal (unified read model) untuk seluruh pesanan yang berasal dari tiga kanal: `CASHIER_MANUAL`, `CUSTOMER_WEB`, dan `WHATSAPP`.
 
 ## 1. Unified Read Model
 

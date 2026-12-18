@@ -1,6 +1,6 @@
 # Customer Web Ordering & Identity Validation Specification
 
-PesenHub menyediakan antarmuka web mobile-first bagi pelanggan untuk melakukan pemesanan langsung (`CUSTOMER_WEB`) tanpa perlu registrasi akun atau download aplikasi.
+Kivo.KasirPos menyediakan antarmuka web mobile-first bagi pelanggan untuk melakukan pemesanan langsung (`CUSTOMER_WEB`) tanpa perlu registrasi akun atau download aplikasi.
 
 ---
 
@@ -42,7 +42,7 @@ sequenceDiagram
     participant Web as Frontend Web (/web)
     participant API as Backend Go API
 
-    Pelanggan->>Web: Buka situs PesenHub
+    Pelanggan->>Web: Buka situs Kivo.KasirPos
     Web->>API: GET /api/v1/public/menu
     API-->>Web: 200 OK (kategori, menu, modifier aktif)
     Web-->>Pelanggan: Render menu & opsi modifier

@@ -50,7 +50,7 @@ Phase 1B menghasilkan aplikasi Flutter POS/KDS yang responsif dan offline-first:
 | Static analysis | `flutter analyze` | PASS, 0 issue |
 | Unit/widget/integration | `flutter test` | PASS, 125/125 |
 | Android native integration | `flutter build apk --debug` | PASS |
-| Backend regression | `pesenhub_be/run.sh check` | PASS |
+| Backend regression | `KivoServer/run.sh check` | PASS |
 | Child PR audit | GitHub PR #95–#107 | PASS, seluruhnya merged |
 
 ## 5. Known Follow-up dan Transition

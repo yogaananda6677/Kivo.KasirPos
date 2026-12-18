@@ -1,6 +1,6 @@
-# PesenHub Menu Search, Category Filter, and Modifiers
+# Kivo.KasirPos Menu Search, Category Filter, and Modifiers
 
-Dokumen ini mendokumentasikan spesifikasi implementasi pencarian menu dengan debounce, filter kategori, penanda ketersediaan item (*availability state*), konfigurasi modifier (*level kepedasan*, *topping*, *varian manis*) sesuai batasan backend, kalkulasi harga dinamis, dan layout responsif pada aplikasi kasir PesenHub ([Issue #27](https://github.com/yogaananda6677/pesanhub/issues/27)).
+Dokumen ini mendokumentasikan spesifikasi implementasi pencarian menu dengan debounce, filter kategori, penanda ketersediaan item (*availability state*), konfigurasi modifier (*level kepedasan*, *topping*, *varian manis*) sesuai batasan backend, kalkulasi harga dinamis, dan layout responsif pada aplikasi kasir Kivo.KasirPos ([Issue #27](https://github.com/yogaananda6677/pesanhub/issues/27)).
 
 ---
 
@@ -12,7 +12,7 @@ Katalog pemesanan POS/KDS membutuhkan:
 2. **Filter Kategori Terarah**: Tab filter kategori (*Semua*, *Makanan*, *Minuman*, *Tambahan*) dengan counter jumlah item untuk pemindaian instan.
 3. **Pencegahan Penjualan Item Habis**: Item dengan status `is_available == false` diberi badge *"Habis"*, visual sedikit redup, dan tombol tambah dinonaktifkan sehingga tidak bisa dimasukkan ke pesanan.
 4. **Validasi Modifier & Level Pedas (Backend Constraints)**:
-   - Sesuai kontrak backend `pesenhub_be/internal/catalog`:
+   - Sesuai kontrak backend `KivoServer/internal/catalog`:
      - `min_select == 1 && max_select == 1` (*Required Single-Select*): Contohnya level kepedasan (Level 0–5) atau pilihan manis (Normal, Less Sugar, Tanpa Gula). Wajib dipilih salah satu sebelum item dapat dimasukkan ke pesanan.
      - `min_select == 0 && max_select == 3` (*Optional Multi-Select*): Contohnya topping tambahan (Telur Ceplok, Sosis, Bakso, dll). Sistem membatasi kasir agar tidak memilih melebihi batas maksimal.
      - Opsi modifier yang tidak tersedia (`is_available == false`, misal: *Teri Medan*) otomatis dinonaktifkan dengan tanda *(Habis)*.

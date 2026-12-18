@@ -2,7 +2,7 @@
 
 ## Ringkasan (Issue #133)
 
-Dokumen ini mendokumentasikan redesign antarmuka Point of Sale (POS) PesenHub untuk kasir mobile dan tablet sesuai **Issue #133** (Parent Epic: **#129**, Parent Phase: **#6 / Phase 1D**).
+Dokumen ini mendokumentasikan redesign antarmuka Point of Sale (POS) Kivo.KasirPos untuk kasir mobile dan tablet sesuai **Issue #133** (Parent Epic: **#129**, Parent Phase: **#6 / Phase 1D**).
 
 Redesign ini memindahkan fokus kasir di perangkat mobile langsung ke katalog menu, memindahkan identitas pelanggan dan opsi kemasan ke langkah checkout/cart bottom sheet, menghadirkan tab kategori horizontal bergaya modern, serta menyediakan sticky bottom cart bar yang responsif dan bebas overflow di berbagai form factor layar dan skala teks.
 
@@ -78,7 +78,7 @@ Semua komponen dialog, kartu, badge, dan layout telah diuji dan dioptimalkan:
 
 ## 4. Bukti Validasi
 
-1. **Unit & Widget Tests (`pesenhub_app`)**:
+1. **Unit & Widget Tests (`KivoApp`)**:
    - `test/pos_redesign_test.dart`: 7 pengujian skenario lengkap (Header, category switching, mobile catalog focus, sticky cart, bottom sheet checkout, tablet split view, responsive matrix) — **SEMUA LULUS**.
    - `test/app_shell_test.dart`: 6 pengujian responsive breakpoints & state preservation — **SEMUA LULUS**.
    - Seluruh test suite `flutter test`: **214 tests PASSED**.
@@ -86,5 +86,5 @@ Semua komponen dialog, kartu, badge, dan layout telah diuji dan dioptimalkan:
    - `flutter analyze`: **No issues found**.
    - `dart format --output=none --set-exit-if-changed .`: **Clean / formatted**.
 3. **Backend Verifikasi**:
-   - `pesenhub_be/run.sh check`: **LULUS**.
+   - `KivoServer/run.sh check`: **LULUS**.
 

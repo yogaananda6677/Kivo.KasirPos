@@ -4,12 +4,12 @@ Issue #49 menambahkan compatibility gate untuk mendeteksi breaking change REST/W
 
 ## Sumber canonical
 
-`contracts/backend_flutter_v1.json` adalah satu-satunya fixture lintas komponen. File ini dihasilkan secara deterministik oleh `pesenhub_be/cmd/contractfixture` dari tipe provider Go yang benar-benar dipakai backend: order detail/collection, pagination, payment, error envelope, dan order event. Enum source, order status, payment method/status berasal dari `internal/domain`.
+`contracts/backend_flutter_v1.json` adalah satu-satunya fixture lintas komponen. File ini dihasilkan secara deterministik oleh `KivoServer/cmd/contractfixture` dari tipe provider Go yang benar-benar dipakai backend: order detail/collection, pagination, payment, error envelope, dan order event. Enum source, order status, payment method/status berasal dari `internal/domain`.
 
 Jangan mengedit fixture secara manual. Setelah perubahan kontrak backend yang memang disetujui:
 
 ```bash
-cd pesenhub_be
+cd KivoServer
 go run ./cmd/contractfixture -write ../contracts/backend_flutter_v1.json
 go run ./cmd/contractfixture -check ../contracts/backend_flutter_v1.json
 ```
@@ -39,11 +39,11 @@ Negative tests sengaja mengganti nama required field, mengubah integer menjadi s
 Perubahan pada `contracts/**` memicu Backend Quality dan Mobile Quality. Backend menjalankan stale check eksplisit; Mobile menjalankan contract test eksplisit sebelum suite penuh.
 
 ```bash
-cd pesenhub_be
+cd KivoServer
 go run ./cmd/contractfixture -check ../contracts/backend_flutter_v1.json
 go test ./internal/contractfixture
 
-cd ../pesenhub_app
+cd ../KivoApp
 flutter test test/backend_contract_test.dart
 ```
 

@@ -1,6 +1,6 @@
-# PesenHub — Rencana Perbaikan Aplikasi (App Fix Issues & Execution Rules)
+# Kivo.KasirPos — Rencana Perbaikan Aplikasi (App Fix Issues & Execution Rules)
 
-Dokumen ini memuat spesifikasi terperinci untuk 4 TODO perbaikan aplikasi PesenHub, lengkap dengan checklist penerimaan (*todo check*), arsitektur teknis, kontrak API, serta aturan baku (*engineering rules*) yang wajib dipatuhi selama implementasi.
+Dokumen ini memuat spesifikasi terperinci untuk 4 TODO perbaikan aplikasi Kivo.KasirPos, lengkap dengan checklist penerimaan (*todo check*), arsitektur teknis, kontrak API, serta aturan baku (*engineering rules*) yang wajib dipatuhi selama implementasi.
 
 ---
 
@@ -123,22 +123,22 @@ Antarmuka kasir saat ini memiliki beberapa inkonsistensi styling: warna hex di-h
 Halaman profil dan operasional gerai (`OutletOperationalView`) saat ini masih menggunakan data palsu (*hardcoded state*): status `_isOpen = true`, jam buka `'16:00 - 23:30'`, dan hari buka `'Setiap Hari'`. Tombol switch buka/tutup hanya menampilkan `SnackBar` lokal tanpa tersimpan ke database. Di sisi backend, model `Branch` belum memiliki kolom konfigurasi jam dan hari operasional, serta agen bot WhatsApp Hermes belum dapat membaca jam operasional dinamis dari database saat pelanggan bertanya.
 
 ### Spesifikasi Teknis
-1. **Backend Database & Model (`pesenhub_be`)**:
+1. **Backend Database & Model (`KivoServer`)**:
    - Tambahkan kolom pada tabel `branches`:
      - `open_time VARCHAR(10) DEFAULT '16:00'`
      - `close_time VARCHAR(10) DEFAULT '23:30'`
      - `open_days VARCHAR(255) DEFAULT 'SENIN,SELASA,RABU,KAMIS,JUMAT,SABTU,MINGGU'`
      - `is_open BOOLEAN DEFAULT TRUE`
-   - Buat migrasi MySQL di `pesenhub_be/migrations/`.
+   - Buat migrasi MySQL di `KivoServer/migrations/`.
    - Perbarui struct `Branch`, `CreateBranchInput`, dan `UpdateBranchInput` di `internal/branch/model.go`.
 2. **API Endpoint Operasional Gerai**:
    - `GET /api/v1/branches/current` atau `GET /api/v1/outlet/profile`: Mendapatkan konfigurasi outlet aktif.
    - `PUT /api/v1/branches/:id/operational`: Memperbarui status buka/tutup, jam buka, jam tutup, dan hari operasional. Wajib divalidasi dengan format `HH:MM` dan otorisasi `CanManageOutlet`.
 3. **Integrasi Hermes AI CS Bot**:
    - Perbarui handler intent `internal/hermes/cs_intents.go` untuk membaca jam buka dan hari buka dari database aktif, bukan teks statis.
-4. **Frontend Flutter (`pesenhub_app`)**:
+4. **Frontend Flutter (`KivoApp`)**:
    - Buat `OutletProfileController` dan model data profil gerai.
-   - Sambungkan `OutletOperationalView` ke `PesenHubApiClient`.
+   - Sambungkan `OutletOperationalView` ke `Kivo.KasirPosApiClient`.
    - Implementasikan dialog pemilih waktu (`showTimePicker`) untuk jam buka dan jam tutup.
    - Implementasikan selector hari operasional berbasis FilterChip (Senin – Minggu).
    - Switch "Status Layanan Kasir" memicu mutasi API dengan *optimistic update* dan rollback jika gagal.
@@ -169,10 +169,10 @@ Halaman profil dan operasional gerai (`OutletOperationalView`) saat ini masih me
 Saat pesanan selesai diproses (`COMPLETED`) atau dibatalkan (`CANCELLED`), pesanan tersebut hilang dari tampilan antrean aktif (`QueueView`). Kasir dan pemilik gerai saat ini tidak memiliki menu khusus untuk meninjau riwayat transaksi masa lalu, mencari bukti transaksi berdasarkan nomor HP atau ID pesanan, mencetak ulang struk fisik, atau mengecek alasan pembatalan order.
 
 ### Spesifikasi Teknis
-1. **Backend Query & Indexing (`pesenhub_be/internal/order`)**:
+1. **Backend Query & Indexing (`KivoServer/internal/order`)**:
    - Pastikan endpoint `GET /api/v1/orders` mendukung filter status riwayat (`COMPLETED`, `CANCELLED`, `REJECTED`), rentang waktu (`created_from`, `created_to`), pencarian teks (`search` untuk Order ID, nama pelanggan, no. HP), serta pagination (`limit`, `offset`).
    - Pastikan indeks komposit di tabel `orders` pada kolom `(branch_id, status, created_at)` tersedia untuk performa query data historis yang cepat.
-2. **Frontend Arsitektur Menu Riwayat (`pesenhub_app`)**:
+2. **Frontend Arsitektur Menu Riwayat (`KivoApp`)**:
    - Buat folder `lib/history/` dengan struktur:
      - `controllers/history_controller.dart`
      - `models/history_filter.dart`
@@ -214,7 +214,7 @@ Saat pesanan selesai diproses (`COMPLETED`) atau dibatalkan (`CANCELLED`), pesan
 Informasi keuangan saat ini hanya berupa kartu ringkas di dashboard dan bottom sheet sementara `FinancialReportSheet` yang masih menggunakan perkiraan kalkulasi statis (misal fallback 60% QRIS). Kasir dan pemilik gerai membutuhkan modul keuangan khusus yang komprehensif untuk memantau omset riil, rincian pembayaran tunai vs QRIS, total diskon yang diberikan, rekap kas laci kasir (pembukuan modal awal, penerimaan kas, pengeluaran kas kecil, dan selisih fisik), serta cetak laporan tutup kasir harian (*end-of-day shift closing*).
 
 ### Spesifikasi Teknis
-1. **Backend Laporan & Shift Rekonsiliasi (`pesenhub_be`)**:
+1. **Backend Laporan & Shift Rekonsiliasi (`KivoServer`)**:
    - Perbarui `internal/report`:
      - Tambahkan kalkulasi omset riil tanpa estimasi:
        - `GrossRevenue` (Omset kotor sebelum diskon)
@@ -231,7 +231,7 @@ Informasi keuangan saat ini hanya berupa kartu ringkas di dashboard dan bottom s
        - `POST /api/v1/shifts/open`: Buka kasir dengan input kas modal awal.
        - `POST /api/v1/shifts/close`: Tutup kasir dengan hitung kas fisik dan audit selisih.
        - `GET /api/v1/shifts/current`: Mengambil status shift kasir yang sedang aktif.
-2. **Frontend Modul Keuangan (`pesenhub_app`)**:
+2. **Frontend Modul Keuangan (`KivoApp`)**:
    - Buat folder `lib/finance/` dengan struktur:
      - `controllers/finance_controller.dart`
      - `controllers/cash_shift_controller.dart`

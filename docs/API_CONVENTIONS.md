@@ -1,4 +1,4 @@
-# PesenHub HTTP API Conventions
+# Kivo.KasirPos HTTP API Conventions
 
 Status: accepted for Phase 1A through Issue #13. The machine-readable contract is [`openapi.yaml`](api/openapi.yaml).
 

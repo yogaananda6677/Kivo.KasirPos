@@ -6,7 +6,7 @@ Dokumen ini adalah bukti penutupan [Phase Issue #3](https://github.com/yogaanand
 
 ## 1. Scope yang Ditutup
 
-Phase 1A menyediakan fondasi system of record untuk PesenHub di backend Golang dan MySQL 16:
+Phase 1A menyediakan fondasi system of record untuk Kivo.KasirPos di backend Golang dan MySQL 16:
 - REST API conventions, standard envelope, error codes, cursor pagination, dan idempotency middleware.
 - Reversible database migrations (000001–000008).
 - Customer profile, deduplikasi nomor HP Indonesia E.164, dan preference store.
@@ -56,10 +56,10 @@ Phase 1A menyediakan fondasi system of record untuk PesenHub di backend Golang d
 
 | Area | Command / Evidence | Hasil |
 |---|---|---|
-| Backend Format & Lints | `pesenhub_be/run.sh check` | PASS (0 warning, 0 error) |
+| Backend Format & Lints | `KivoServer/run.sh check` | PASS (0 warning, 0 error) |
 | Backend Race Detection | `go test -race ./...` | PASS (0 race detected) |
-| Reversible Migrations | `pesenhub_be/scripts/test-migrations.sh` | PASS (000001 s.d. 000008 siklus up/down/up bersih) |
-| Order & Queue Integration | `pesenhub_be/scripts/test-orders.sh` | PASS (Order manual, query queue, WS event, Web order, Audit log lulus) |
+| Reversible Migrations | `KivoServer/scripts/test-migrations.sh` | PASS (000001 s.d. 000008 siklus up/down/up bersih) |
+| Order & Queue Integration | `KivoServer/scripts/test-orders.sh` | PASS (Order manual, query queue, WS event, Web order, Audit log lulus) |
 | Web Accessibility & Responsiveness | `go test -v -run TestWebStaticAssetsAccessibilityAndResponsive ./internal/order/...` | PASS (Mobile viewport, semantic roles, aria-live) |
 | OpenAPI 3.1.0 Contract | `python3 -c "import yaml; yaml.safe_load(open('docs/api/openapi.yaml'))"` | PASS (Valid YAML schema) |
 | Flutter / Mobile Baseline | `flutter test` | PASS (Baseline mobile tetap hijau tanpa degradasi) |

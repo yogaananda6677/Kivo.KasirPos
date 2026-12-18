@@ -1,6 +1,6 @@
 # WhatsApp Notification Outbox, Retry, and Failure Logging
 
-Dokumentasi arsitektur penyimpanan pesan outbound WhatsApp (*durable outbox pattern*), siklus hidup retry dengan *exponential backoff*, kebijakan *dead-letter*, penanganan *crash recovery*, dan sanitasi error/PII pada Backend PesenHub (Issue #43, Phase 1C).
+Dokumentasi arsitektur penyimpanan pesan outbound WhatsApp (*durable outbox pattern*), siklus hidup retry dengan *exponential backoff*, kebijakan *dead-letter*, penanganan *crash recovery*, dan sanitasi error/PII pada Backend Kivo.KasirPos (Issue #43, Phase 1C).
 
 ---
 

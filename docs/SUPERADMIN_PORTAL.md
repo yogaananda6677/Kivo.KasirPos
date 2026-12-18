@@ -1,4 +1,4 @@
-# PesenHub Superadmin Portal & Control Plane
+# Kivo.KasirPos Superadmin Portal & Control Plane
 
 ## 1. Ringkasan & Arsitektur
 
@@ -6,14 +6,14 @@ Portal Superadmin adalah kontrol plane berbasis web (**Web Only**) yang dirancan
 
 ```
 +-------------------------------------------------------------------------+
-|                        PesenHub Web Control Plane                       |
+|                        Kivo.KasirPos Web Control Plane                       |
 |                          (http://.../superadmin/)                       |
 +-------------------------------------------------------------------------+
                                     |
                                     | HTTPS / Bearer Token (Role: SUPERADMIN)
                                     v
 +-------------------------------------------------------------------------+
-|                          PesenHub Backend API                           |
+|                          Kivo.KasirPos Backend API                           |
 |  +-----------------------------+     +-------------------------------+  |
 |  | Superadmin Control Plane    |     | Operational Outlet API        |  |
 |  | - /superadmin/health/*      |     | - /orders, /menu, /customers  |  |
@@ -31,7 +31,7 @@ Portal Superadmin adalah kontrol plane berbasis web (**Web Only**) yang dirancan
 ```
 
 ### Prinsip Isolasi & Keamanan Ketat
-1. **Web Only**: Portal Superadmin hanya tersedia melalui peramban web pada path `/superadmin/`. Tidak ada rute, tampilan, dependensi, maupun kapabilitas Superadmin pada aplikasi mobile Flutter (`pesenhub_app/`).
+1. **Web Only**: Portal Superadmin hanya tersedia melalui peramban web pada path `/superadmin/`. Tidak ada rute, tampilan, dependensi, maupun kapabilitas Superadmin pada aplikasi mobile Flutter (`KivoApp/`).
 2. **Zero Operational Access (Separation of Duties)**:
    - Superadmin **DILARANG KERAS** mengakses atau mengoperasikan fungsi operasional kasir, dapur (KDS), pesanan, katalog menu, pembayaran, chat pelanggan Hermes WhatsApp, maupun data transaksi harian.
    - Seluruh endpoint operasional (`/api/v1/orders/*`, `/api/v1/admin/*`, `/api/v1/customers/*`, `/api/v1/payments/*`) menerapkan otorisasi ketat berbasis `customer.CanOperateOutlet(p)` yang hanya mengizinkan `STAFF` dan `OWNER`. Role `SUPERADMIN` secara otomatis ditolak dengan HTTP 403 Forbidden.
@@ -45,7 +45,7 @@ Portal Superadmin adalah kontrol plane berbasis web (**Web Only**) yang dirancan
 
 ## 2. Siklus Hidup Pengguna & State Machine
 
-Status akun pada PesenHub mengikuti transisi terdefinisi berikut:
+Status akun pada Kivo.KasirPos mengikuti transisi terdefinisi berikut:
 
 ```
                   +--------------------------------+

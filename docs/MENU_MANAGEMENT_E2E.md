@@ -1,6 +1,6 @@
 # Pengelolaan Katalog End-to-End (#132)
 
-Issue #132 menjadikan MySQL sebagai sumber katalog tunggal untuk aplikasi PesenHub satu outlet. Runtime aplikasi yang memiliki konfigurasi backend tidak lagi mengisi POS atau layar Menu dari `SampleMenuData`; sampel hanya dipertahankan untuk showcase/test yang tidak dikonfigurasi.
+Issue #132 menjadikan MySQL sebagai sumber katalog tunggal untuk aplikasi Kivo.KasirPos satu outlet. Runtime aplikasi yang memiliki konfigurasi backend tidak lagi mengisi POS atau layar Menu dari `SampleMenuData`; sampel hanya dipertahankan untuk showcase/test yang tidak dikonfigurasi.
 
 ## Alur data
 

@@ -1,6 +1,6 @@
 # GOWA Inbound Messages, Number Normalization, and Deduplication
 
-Dokumentasi arsitektur penyerapan pesan masuk GOWA (WhatsApp) pada backend PesenHub untuk memenuhi Issue #37.
+Dokumentasi arsitektur penyerapan pesan masuk GOWA (WhatsApp) pada backend Kivo.KasirPos untuk memenuhi Issue #37.
 
 ## Arsitektur Alur Pesan Masuk
 
@@ -10,7 +10,7 @@ GOWA Webhook Event (POST /webhooks/gowa)
    ├─► 1. Verifikasi `X-Hub-Signature-256` (HMAC-SHA256 atas raw body)
    │
    ├─► 2. Lapis 1 Deduplikasi: In-Memory Replay Guard (hash raw body, TTL 10m)
-   │      └─ Jika duplikat: HTTP 204 (X-PesenHub-Deduplicated: true)
+   │      └─ Jika duplikat: HTTP 204 (X-Kivo.KasirPos-Deduplicated: true)
    │
    ├─► 3. Payload Parsing & is_from_me Check
    │      └─ Jika is_from_me == true (pesan bot sendiri): diabaikan, HTTP 204
@@ -23,7 +23,7 @@ GOWA Webhook Event (POST /webhooks/gowa)
    │
    ├─► 5. Lapis 2 Deduplikasi: Persisten MySQL (`whatsapp_inbound_messages`)
    │      ├─ INSERT ON CONFLICT (provider_message_id) DO NOTHING
-   │      └─ Jika duplikat: HTTP 204 (X-PesenHub-Deduplicated: true) tanpa trigger event kedua
+   │      └─ Jika duplikat: HTTP 204 (X-Kivo.KasirPos-Deduplicated: true) tanpa trigger event kedua
    │
    └─► 6. Hand-off ke Processing Pipeline (Issue #38 / Hermes)
           └─ Hanya pesan berstatus RECEIVED yang diteruskan ke consumer berikutnya.

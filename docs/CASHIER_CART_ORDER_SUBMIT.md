@@ -7,7 +7,7 @@ Dokumentasi ini menjelaskan implementasi keranjang belanja kasir (*cashier cart*
 ## 1. Arsitektur & Komponen
 
 ```
-pesenhub_app/lib/
+KivoApp/lib/
 ├── cart/
 │   ├── models/
 │   │   ├── cart_item.dart              # Model line item keranjang (kuantitas, modifier, catatan)

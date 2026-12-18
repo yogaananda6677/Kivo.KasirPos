@@ -1,6 +1,6 @@
 # Pengelolaan Menu Availability pada Flutter (#31, diperluas #132)
 
-Dokumentasi arsitektur, kontrol otorisasi (*role guard*), alur pembaruan optimistik dengan rollback otomatis, serta sinkronisasi ketersediaan item menu pada aplikasi kasir POS dan KDS PesenHub.
+Dokumentasi arsitektur, kontrol otorisasi (*role guard*), alur pembaruan optimistik dengan rollback otomatis, serta sinkronisasi ketersediaan item menu pada aplikasi kasir POS dan KDS Kivo.KasirPos.
 
 ---
 
@@ -18,7 +18,7 @@ Dalam operasional harian outlet martabak dan terang bulan, bahan baku tertentu (
 ## 2. Arsitektur Komponen
 
 ```
-pesenhub_app/lib/menu/
+KivoApp/lib/menu/
 ├── controllers/
 │   ├── menu_availability_controller.dart  # State ketersediaan, role guard, rollback, versioning
 │   ├── menu_controller.dart               # Katalog menu POS & search debounce

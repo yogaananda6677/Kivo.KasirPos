@@ -1,12 +1,12 @@
-# PesenHub Flutter Design System
+# Kivo.KasirPos Flutter Design System
 
-Dokumen ini mendokumentasikan spesifikasi token desain, pedoman aksesibilitas, semantik status, dan komponen antarmuka pengguna pada aplikasi mobile/tablet kasir (POS) dan dapur (KDS) PesenHub ([Issue #23](https://github.com/yogaananda6677/pesanhub/issues/23)).
+Dokumen ini mendokumentasikan spesifikasi token desain, pedoman aksesibilitas, semantik status, dan komponen antarmuka pengguna pada aplikasi mobile/tablet kasir (POS) dan dapur (KDS) Kivo.KasirPos ([Issue #23](https://github.com/yogaananda6677/pesanhub/issues/23)).
 
 ---
 
 ## 1. Prinsip Desain & Ergonomi Kasir
 
-Kasir dan koki di outlet PesenHub bekerja di lingkungan yang serba cepat, sering kali memasak sambil membungkus atau mengoperasikan kasir dengan tangan berminyak/sibuk. Oleh karena itu:
+Kasir dan koki di outlet Kivo.KasirPos bekerja di lingkungan yang serba cepat, sering kali memasak sambil membungkus atau mengoperasikan kasir dengan tangan berminyak/sibuk. Oleh karena itu:
 1. **Target Sentuh Minimum 48 logical pixels** (Acceptance Criteria #1): Semua elemen interaktif (`AppButton`, `AppTextField`, tombol aksi) dirancang dengan batas fisik minimal 48x48 dp untuk mengurangi *miss-tap*.
 2. **Semantik Bebas Ketergantungan Warna** (Acceptance Criteria #2): Tidak pernah menyampaikan informasi status hanya lewat warna. Setiap status order, status pembayaran, dan kanal sumber selalu memiliki **label teks eksplisit** dan **ikon Material unik**.
 3. **Kontras Tinggi & Skalabilitas Teks** (Acceptance Criteria #3): Teks kontras tinggi terhadap latar belakang terang (`AppColors.background: #FDFBF7`, `surface: #FFFFFF`), serta teruji tidak *overflow* pada text scale besar hingga `2.0x`.

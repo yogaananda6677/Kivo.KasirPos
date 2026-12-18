@@ -1,6 +1,6 @@
 # GOWA Migration — Issue #118
 
-Issue #118 supersedes WAHA as PesenHub's active WhatsApp gateway with GOWA v9.3.0. The canonical business channel remains `WHATSAPP`; only the infrastructure adapter changes.
+Issue #118 supersedes WAHA as Kivo.KasirPos's active WhatsApp gateway with GOWA v9.3.0. The canonical business channel remains `WHATSAPP`; only the infrastructure adapter changes.
 
 ## Runtime contract
 
@@ -10,7 +10,7 @@ Issue #118 supersedes WAHA as PesenHub's active WhatsApp gateway with GOWA v9.3.
 - Readiness: public `GET /health`, followed by authenticated `GET /devices/{device_id}/status`.
 - Outbound text: authenticated `POST /send/message` with `phone`, `message`, and `X-Device-Id`.
 - Inbound webhook: `POST /webhooks/gowa`, signed in `X-Hub-Signature-256` as `sha256=<hex HMAC>` using `GOWA_WEBHOOK_SECRET`.
-- Accepted webhook events are limited to `message,message.ack`; group JIDs are filtered by GOWA and still quarantined defensively by PesenHub.
+- Accepted webhook events are limited to `message,message.ack`; group JIDs are filtered by GOWA and still quarantined defensively by Kivo.KasirPos.
 
 ## Data preservation
 

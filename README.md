@@ -1,20 +1,20 @@
-# PesenHub
+# Kivo.KasirPos
 
-PesenHub adalah monorepo dengan satu histori Git dan dua komponen aplikasi:
+Kivo.KasirPos adalah monorepo dengan satu histori Git dan dua komponen aplikasi:
 
 ```text
 .
 ├── .github/        # Issue/PR template dan workflow CI/CD
 ├── docs/           # Panduan konfigurasi repository
-├── pesenhub_be/    # Backend Golang, MySQL, GOWA, dan Web Customer
-├── pesenhub_app/   # Flutter POS/KDS
+├── KivoServer/    # Backend Golang, MySQL, GOWA, dan Web Customer
+├── KivoApp/   # Flutter POS/KDS
 ├── CONTRIBUTING.md
 ├── PRD.md
 └── MEMORY.md
 ```
 
-- [Backend](pesenhub_be/README.md)
-- [Mobile](pesenhub_app/README.md)
+- [Backend](KivoServer/README.md)
+- [Mobile](KivoApp/README.md)
 - [Aturan kontribusi](CONTRIBUTING.md)
 - [Setup GitHub dan branch protection](docs/GITHUB_SETUP.md)
 - [Environment development dan secret matrix](docs/ENVIRONMENT.md)
@@ -31,14 +31,14 @@ PesenHub adalah monorepo dengan satu histori Git dan dua komponen aplikasi:
 ## Backend
 
 ```bash
-cd pesenhub_be
+cd KivoServer
 ./run.sh setup
 ./run.sh dev
 ./run.sh status
 ./run.sh health
 ```
 
-Panduan operasional lengkap tersedia di [`pesenhub_be/ATURAN.md`](pesenhub_be/ATURAN.md).
+Panduan operasional lengkap tersedia di [`KivoServer/ATURAN.md`](KivoServer/ATURAN.md).
 
 ## Kontribusi dan CI/CD
 

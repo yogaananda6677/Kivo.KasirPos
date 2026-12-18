@@ -1,6 +1,6 @@
 # Order Mutation Audit Logging Specification
 
-PesenHub mencatat setiap mutasi status dan pembuatan pesanan (`ORDER_CREATED`, `ORDER_STATUS_CHANGED`) secara *append-only* dan *immutable* ke dalam tabel `audit_logs`.
+Kivo.KasirPos mencatat setiap mutasi status dan pembuatan pesanan (`ORDER_CREATED`, `ORDER_STATUS_CHANGED`) secara *append-only* dan *immutable* ke dalam tabel `audit_logs`.
 
 ---
 

@@ -1,6 +1,6 @@
 # Migrasi PostgreSQL ke MySQL
 
-Dokumen ini adalah runbook Issue [#155](https://github.com/yogaananda6677/pesanhub/issues/155). Runtime utama memakai MySQL 8.4. Migration PostgreSQL lama dipertahankan di `pesenhub_be/migrations_postgres` sebagai histori; database MySQL baru dibangun dari baseline `pesenhub_be/migrations`.
+Dokumen ini adalah runbook Issue [#155](https://github.com/yogaananda6677/pesanhub/issues/155). Runtime utama memakai MySQL 8.4. Migration PostgreSQL lama dipertahankan di `KivoServer/migrations_postgres` sebagai histori; database MySQL baru dibangun dari baseline `KivoServer/migrations`.
 
 ## Keputusan kompatibilitas
 

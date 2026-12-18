@@ -45,7 +45,7 @@ Snapshot 3 September 2026:
 
 | Area | Command/evidence | Hasil |
 | --- | --- | --- |
-| Backend | `pesenhub_be/run.sh check` | PASS |
+| Backend | `KivoServer/run.sh check` | PASS |
 | Docker | `docker compose config --quiet` | PASS |
 | Flutter dependency | `flutter pub get` | PASS; tujuh update transitive tersedia di luar constraint, bukan failure |
 | Flutter format | `dart format --output=none --set-exit-if-changed .` | PASS; 0 file berubah |

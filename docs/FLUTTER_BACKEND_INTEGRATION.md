@@ -1,17 +1,17 @@
 # Flutter REST dan WebSocket Integration
 
-Issue #48 menghubungkan antrean Flutter ke backend PesenHub tanpa mengubah aturan bisnis backend. REST tetap menjadi sumber snapshot/recovery, sedangkan WebSocket memperbarui status secara real-time.
+Issue #48 menghubungkan antrean Flutter ke backend Kivo.KasirPos tanpa mengubah aturan bisnis backend. REST tetap menjadi sumber snapshot/recovery, sedangkan WebSocket memperbarui status secara real-time.
 
 ## Konfigurasi lokal
 
 Jangan menulis token atau password pada source, command history, Issue, PR, atau log. Buat file lokal yang sudah di-ignore:
 
 ```bash
-cd pesenhub_app
+cd KivoApp
 cp config/runtime.example.json config/runtime.local.json
 ```
 
-Isi `PESENHUB_API_BASE_URL` dan `PESENHUB_GOOGLE_SERVER_CLIENT_ID`, lalu jalankan:
+Isi `KIVO_API_BASE_URL` dan `KIVO_GOOGLE_SERVER_CLIENT_ID`, lalu jalankan:
 
 ```bash
 flutter run --dart-define-from-file=config/runtime.local.json
@@ -41,7 +41,7 @@ serta `X-Request-ID`, tidak menyimpan body provider atau credential.
 ## Evidence deterministic
 
 ```bash
-cd pesenhub_app
+cd KivoApp
 flutter test test/remote_api_client_test.dart
 flutter test test/queue_realtime_coordinator_test.dart
 flutter analyze

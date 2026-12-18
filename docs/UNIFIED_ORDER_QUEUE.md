@@ -1,6 +1,6 @@
-# PesenHub Unified Order Queue, Source Badges & Visual Alerts
+# Kivo.KasirPos Unified Order Queue, Source Badges & Visual Alerts
 
-Dokumen ini mendokumentasikan spesifikasi implementasi antrean order terpadu (*Unified Order Queue*), badge kanal sumber, dan indikator visual operasional pada aplikasi kasir POS/KDS PesenHub ([Issue #26](https://github.com/yogaananda6677/pesanhub/issues/26)).
+Dokumen ini mendokumentasikan spesifikasi implementasi antrean order terpadu (*Unified Order Queue*), badge kanal sumber, dan indikator visual operasional pada aplikasi kasir POS/KDS Kivo.KasirPos ([Issue #26](https://github.com/yogaananda6677/pesanhub/issues/26)).
 
 ---
 
@@ -30,7 +30,7 @@ Menggunakan komponen terstandarisasi `AppStatusBadge.source(...)`:
 
 ## 3. Deduplikasi & Real-time Event Handling (Kriteria #2)
 
-File: `pesenhub_app/lib/queue/controllers/queue_controller.dart`
+File: `KivoApp/lib/queue/controllers/queue_controller.dart`
 - **Penyimpanan Berbasis Map**: Antrean dikelola dalam `Map<String, QueueOrder>` dengan kunci `order.id`.
 - **Event Upsert Idempoten**: Saat menerima event pesanan baru (`upsertOrder`):
   - Jika ID belum ada, pesanan ditambahkan ke antrean.
@@ -42,7 +42,7 @@ File: `pesenhub_app/lib/queue/controllers/queue_controller.dart`
 
 ## 4. Alert Visual, Minuman & Catatan Bungkus (Kriteria #3)
 
-File: `pesenhub_app/lib/queue/widgets/order_queue_card.dart`
+File: `KivoApp/lib/queue/widgets/order_queue_card.dart`
 Setiap kartu antrean menyajikan:
 1. **Banner Pesanan Terlambat**:
    - Jika pesanan aktif berumur `>= 15 menit`, batas kartu diberi garis merah 2px dan banner merah *"TERLAMBAT (> 15 MENIT BELUM SELESAI)"* dengan ikon `Icons.timer_off_rounded`.
@@ -74,7 +74,7 @@ Daftar pesanan (`filteredOrders`) selalu diurutkan secara deterministik:
 
 ## 6. Cakupan State & Layout Responsif (Kriteria #5)
 
-File: `pesenhub_app/lib/queue/queue_view.dart`
+File: `KivoApp/lib/queue/queue_view.dart`
 - **Filter Bar**: Filter status per tab (`Semua`, `Menunggu`, `Dimasak`, `Siap`) dengan badge jumlah order, filter kanal sumber, dan pencarian teks.
 - **Loading State**: `AppLoadingState` dengan animasi indikator.
 - **Empty State**: `AppEmptyState` dengan ikon struk dan pesan informatif saat antrean bersih.

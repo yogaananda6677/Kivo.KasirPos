@@ -1,6 +1,6 @@
-# PesenHub Cashier Dashboard & Operational Summary
+# Kivo.KasirPos Cashier Dashboard & Operational Summary
 
-Dokumen ini mendokumentasikan spesifikasi implementasi dashboard kasir dan ringkasan operasional harian pada aplikasi kasir POS/KDS PesenHub ([Issue #25](https://github.com/yogaananda6677/pesanhub/issues/25)).
+Dokumen ini mendokumentasikan spesifikasi implementasi dashboard kasir dan ringkasan operasional harian pada aplikasi kasir POS/KDS Kivo.KasirPos ([Issue #25](https://github.com/yogaananda6677/pesanhub/issues/25)).
 
 ---
 
@@ -32,7 +32,7 @@ Data operasional direpresentasikan sebagai satu snapshot konsisten:
 
 ## 3. Freshness & Stale/Offline Handling (Kriteria #2)
 
-File: `pesenhub_app/lib/dashboard/widgets/freshness_indicator.dart`
+File: `KivoApp/lib/dashboard/widgets/freshness_indicator.dart`
 - **Indikator Waktu Pembaruan**: Menampilkan format jam:menit (`Terakhir diperbarui: 19:55`).
 - **Peringatan Data Usang (*Stale*)**: Menampilkan `AppBanner` warning bertuliskan *"Data Usang: Sambungan ke server belum diperbarui"* dengan tombol refresh.
 - **Peringatan Mode Offline**: Menampilkan `AppBanner` warning bertuliskan *"Mode Offline: Menggunakan data lokal. Pesanan baru akan disimpan di outbox."* serta badge jumlah antrean offline.

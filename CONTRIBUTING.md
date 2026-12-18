@@ -1,4 +1,4 @@
-# Panduan Kontribusi PesenHub
+# Panduan Kontribusi Kivo.KasirPos
 
 > Setiap phase, fitur, bug, dan task wajib memiliki issue sebelum implementasi. Setiap issue dikerjakan melalui branch terpisah dan diajukan melalui Pull Request. Tidak ada perubahan langsung ke `main`.
 
@@ -114,14 +114,14 @@ Phase Closing PR wajib mencantumkan seluruh child issue dan PR yang sudah di-mer
 Backend:
 
 ```bash
-cd pesenhub_be
+cd KivoServer
 ./run.sh check
 ```
 
 Mobile:
 
 ```bash
-cd pesenhub_app
+cd KivoApp
 flutter pub get
 dart format --output=none --set-exit-if-changed .
 flutter analyze

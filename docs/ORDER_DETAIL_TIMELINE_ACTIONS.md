@@ -1,6 +1,6 @@
 # Order Detail, Status Timeline, and Contextual Quick Actions (Issue #29)
 
-Dokumen arsitektur dan implementasi untuk **Issue #29: Implementasi order detail, status timeline, dan contextual quick action** pada aplikasi mobile & tablet PesenHub.
+Dokumen arsitektur dan implementasi untuk **Issue #29: Implementasi order detail, status timeline, dan contextual quick action** pada aplikasi mobile & tablet Kivo.KasirPos.
 
 ---
 
@@ -19,15 +19,15 @@ Ketika mengelola pesanan dalam antrean, staf kasir membutuhkan:
 
 ## 2. Pemisahan Siklus Status Pesanan dan Status Pembayaran (Invarian #7 & Kriteria #3)
 
-Sesuai aturan bisnis PesenHub, **status pesanan** dan **status pembayaran** adalah dua domain state yang independen:
+Sesuai aturan bisnis Kivo.KasirPos, **status pesanan** dan **status pembayaran** adalah dua domain state yang independen:
 - **Order Status**: `PENDING`, `ACCEPTED`, `PREPARING`, `READY_FOR_PICKUP`, `COMPLETED`, `REJECTED`, `CANCELLED`.
 - **Payment Status**: `UNPAID`, `PAID`, `FAILED`, `EXPIRED`, `REFUNDED`.
 
 Sebuah pesanan bisa saja sudah `COMPLETED` namun status pembayarannya tetap dicatat, atau pesanan berstatus `PREPARING` namun pelanggan sudah `PAID` terlebih dahulu (misal via QRIS/WhatsApp).
 
 ### Implementasi Visual
-- Komponen [`OrderStatusTimeline`](file:///home/yoga/Data/Kuliah/PTT_app/pesenhub_app/lib/order/widgets/order_status_timeline.dart): Menampilkan tahapan visual progres pesanan (`Diterima` -> `Memasak` -> `Siap Diambil` -> `Selesai`).
-- Komponen [`OrderPaymentCard`](file:///home/yoga/Data/Kuliah/PTT_app/pesenhub_app/lib/order/widgets/order_payment_card.dart): Menampilkan status pembayaran mandiri dengan badge warna (`UNPAID` oranye, `PAID` hijau) beserta total nilai transaksi.
+- Komponen [`OrderStatusTimeline`](file:///home/yoga/Data/Kuliah/PTT_app/KivoApp/lib/order/widgets/order_status_timeline.dart): Menampilkan tahapan visual progres pesanan (`Diterima` -> `Memasak` -> `Siap Diambil` -> `Selesai`).
+- Komponen [`OrderPaymentCard`](file:///home/yoga/Data/Kuliah/PTT_app/KivoApp/lib/order/widgets/order_payment_card.dart): Menampilkan status pembayaran mandiri dengan badge warna (`UNPAID` oranye, `PAID` hijau) beserta total nilai transaksi.
 
 ---
 
@@ -69,7 +69,7 @@ UI menyajikan **tepat satu aksi primer** (`primaryAction`) berbasis state terkin
 
 ## 6. Verifikasi Pengujian
 
-Pengujian otomatis mencakup 6 skenario komprehensif di [`test/order_detail_test.dart`](file:///home/yoga/Data/Kuliah/PTT_app/pesenhub_app/test/order_detail_test.dart):
+Pengujian otomatis mencakup 6 skenario komprehensif di [`test/order_detail_test.dart`](file:///home/yoga/Data/Kuliah/PTT_app/KivoApp/test/order_detail_test.dart):
 1. Transisi `PREPARING` menghasilkan aksi *"Tandai Siap"* dengan target `READY_FOR_PICKUP`.
 2. Deteksi konflik versi optimistik dan pembaruan data tanpa overwrite.
 3. Pemisahan tegas antara timeline status order dan kartu status pembayaran.

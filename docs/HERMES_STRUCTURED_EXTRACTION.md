@@ -2,7 +2,7 @@
 
 ## 1. Ringkasan Arsitektur
 
-Hermes bertindak sebagai conversational AI agent order extraction di PesenHub. Perannya dibatasi secara ketat pada boundary backend (`internal/hermes`):
+Hermes bertindak sebagai conversational AI agent order extraction di Kivo.KasirPos. Perannya dibatasi secara ketat pada boundary backend (`internal/hermes`):
 - **Tidak Memiliki Akses Database Langsung**: Hermes tidak mengeksekusi query database langsung dan tidak memegang credential integrasi.
 - **Bukan Order Final**: Output dari pipeline ekstraksi adalah `DraftCandidate` yang tervalidasi dan audit record `agent_runs`. Order final hanya dibuat setelah konfirmasi eksplisit dari pelanggan pada Issue #41.
 - **Zero AI Price/Menu Hallucination**: Model LLM dilarang mengarang harga, SKU, atau ketersediaan menu. Seluruh item yang diekstraksi dicocokkan ke katalog aktif (`internal/catalog`), dan harga unit serta line total dihitung langsung oleh backend dari database katalog.

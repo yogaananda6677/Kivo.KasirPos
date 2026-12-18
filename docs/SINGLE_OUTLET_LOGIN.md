@@ -4,11 +4,11 @@
 > dalam `GOOGLE_OWNER_APPROVAL_AUTH.md`; username/password tidak lagi menjadi
 > jalur login default.
 
-Dokumen ini mencatat keputusan Issue #130. PesenHub adalah satu aplikasi untuk satu outlet, bukan produk multi-tenant dengan pemilihan persona. Karena itu layar login hanya menerima username dan kata sandi; istilah Owner, Operator, dan pemilih role tidak ditampilkan. Backend tetap menggunakan capability internal `STAFF` untuk otorisasi endpoint yang sudah ada.
+Dokumen ini mencatat keputusan Issue #130. Kivo.KasirPos adalah satu aplikasi untuk satu outlet, bukan produk multi-tenant dengan pemilihan persona. Karena itu layar login hanya menerima username dan kata sandi; istilah Owner, Operator, dan pemilih role tidak ditampilkan. Backend tetap menggunakan capability internal `STAFF` untuk otorisasi endpoint yang sudah ada.
 
 ## Kontrak dan alur
 
-1. Mobile dibangun hanya dengan `PESENHUB_API_BASE_URL`; tidak ada credential dalam `dart-define` atau artifact.
+1. Mobile dibangun hanya dengan `KIVO_API_BASE_URL`; tidak ada credential dalam `dart-define` atau artifact.
 2. `POST /api/v1/auth/login` menerima JSON `username` dan `password`, maksimal 4 KiB dan tanpa field tambahan.
 3. Backend membandingkan username secara constant-time dan password dengan bcrypt. Respons kegagalan selalu generik agar keberadaan username tidak bocor.
 4. Login sukses mengembalikan opaque HMAC-SHA256 session, tipe `Bearer`, dan `expires_at`. TTL default 8 jam dan dibatasi maksimum 24 jam.
@@ -31,10 +31,10 @@ Nilai `.env.example` hanya credential development dan wajib diganti sebelum depl
 ## Verifikasi
 
 ```bash
-cd pesenhub_be
+cd KivoServer
 go test ./internal/appauth ./internal/customer ./internal/config
 
-cd ../pesenhub_app
+cd ../KivoApp
 flutter test test/session_test.dart test/remote_api_client_test.dart test/queue_realtime_coordinator_test.dart
 flutter analyze
 ```
